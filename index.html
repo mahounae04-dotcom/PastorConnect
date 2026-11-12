@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PastorConnect facilite les demandes de rendez-vous et les échanges à distance entre un pasteur et ses fidèles.">
+  <meta name="theme-color" content="#142b52">
+  <title>PastorConnect — Restons en contact</title>
+  <style>
+    :root {
+      --bleu-nuit: #142B4D;
+      --or-doux: #D9A63A;
+      --fond: #F7F8FA;
+      --blanc: #FFFFFF;
+      --texte: #263449;
+      --texte-doux: #718096;
+      --bordure: #E5E9EF;
+      --ombre: 0 16px 40px rgba(20, 43, 82, 0.09);
+      --rayon: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--texte);
+      background: var(--fond);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .conteneur {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .entete {
+      background: var(--blanc);
+      border-bottom: 1px solid var(--bordure);
+    }
+    .barre-navigation {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--bleu-nuit);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.4px;
+    }
+    .logo-symbole {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 42px;
+      color: var(--bleu-nuit);
+      background: var(--or-doux);
+      border-radius: 13px;
+      box-shadow: 0 5px 14px rgba(20, 43, 77, 0.12);
+    }
+    .logo-symbole svg { width: 29px; height: 29px; display: block; }
+    .icone-svg { width: 26px; height: 26px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .illustration-icone .icone-svg { width: 52px; height: 52px; stroke-width: 1.65; }
+    .pastille .icone-svg { width: 19px; height: 19px; }
+    .icone-fonctionnalite .icone-svg { width: 27px; height: 27px; }
+    .surtitre::before { width: 22px; height: 1px; border-radius: 1px; }
+    .surtitre::after { content: ""; width: 5px; height: 5px; margin-left: -3px; border: 1px solid currentColor; border-radius: 50%; }
+    .bouton .icone-fleche { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icone-fonctionnalite { border: 1px solid rgba(217,166,58,0.28); }
+    .pastille { border-color: rgba(217,166,58,0.35); }
+    .lien-navigation {
+      color: var(--texte-doux);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .lien-navigation:hover { color: var(--or-doux); }
+
+    .bouton {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--or-doux);
+      color: var(--bleu-nuit);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .bouton:hover {
+      background: var(--or-doux);
+      transform: translateY(-2px);
+    }
+    .bouton-secondaire {
+      background: var(--blanc);
+      color: var(--bleu-nuit);
+      border: 1px solid var(--bordure);
+    }
+    .bouton-secondaire:hover {
+      background: #F7F8FA;
+      color: var(--bleu-nuit);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 0 82px;
+      background:
+        linear-gradient(90deg, rgba(20, 43, 77, 0.94) 0%, rgba(20, 43, 77, 0.82) 55%, rgba(20, 43, 77, 0.48) 100%),
+        url("https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1800&q=82") center 48% / cover no-repeat,
+        var(--bleu-nuit);
+    }
+    .hero-grille {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .surtitre {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: var(--or-doux);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .surtitre::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--or-doux);
+    }
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      color: var(--blanc);
+      font-size: clamp(2.25rem, 5vw, 3.65rem);
+      line-height: 1.1;
+      letter-spacing: -1.8px;
+    }
+    .hero-description {
+      max-width: 570px;
+      margin: 22px 0 28px;
+      color: rgba(255,255,255,0.88);
+      font-size: 1.08rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .note-securite {
+      margin: 17px 0 0;
+      color: rgba(255,255,255,0.78);
+      font-size: 0.82rem;
+    }
+
+    .illustration {
+      position: relative;
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+    }
+    .illustration-carte {
+      width: min(100%, 390px);
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 28px;
+      background: rgba(255,255,255,0.96);
+      box-shadow: var(--ombre);
+      text-align: center;
+    }
+    .illustration-icone {
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: rgba(217,166,58,0.16);
+      color: var(--or-doux);
+      font-size: 3rem;
+    }
+    .illustration-carte h2 {
+      margin: 0 0 8px;
+      color: var(--bleu-nuit);
+      font-size: 1.3rem;
+    }
+    .illustration-carte p {
+      margin: 0;
+      color: var(--texte-doux);
+      font-size: 0.94rem;
+    }
+    .pastille {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 14px;
+      border: 1px solid var(--bordure);
+      border-radius: 14px;
+      background: var(--blanc);
+      box-shadow: var(--ombre);
+      color: var(--bleu-nuit);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .pastille-haut { top: 12px; right: 0; }
+    .pastille-bas { bottom: 8px; left: 0; }
+    .pastille span { font-size: 1.1rem; }
+
+    section { padding: 68px 0; }
+    .titre-section {
+      max-width: 650px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+    .titre-section .surtitre { justify-content: center; }
+    .titre-section h2 {
+      margin: 0 0 12px;
+      color: var(--bleu-nuit);
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      line-height: 1.2;
+    }
+    .titre-section p {
+      margin: 0;
+      color: var(--texte-doux);
+    }
+
+    .fonctionnalites {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .carte-fonctionnalite {
+      padding: 26px;
+      border: 1px solid var(--bordure);
+      border-radius: var(--rayon);
+      background: var(--blanc);
+      box-shadow: 0 8px 24px rgba(20, 43, 82, 0.04);
+    }
+    .icone-fonctionnalite {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 15px;
+      background: rgba(217,166,58,0.16);
+      color: var(--or-doux);
+      font-size: 1.5rem;
+    }
+    .carte-fonctionnalite h3 {
+      margin: 0 0 9px;
+      color: var(--bleu-nuit);
+      font-size: 1.12rem;
+    }
+    .carte-fonctionnalite p {
+      margin: 0;
+      color: var(--texte-doux);
+      font-size: 0.94rem;
+    }
+
+    .parcours { background: var(--blanc); }
+    .etapes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      counter-reset: etape;
+    }
+    .etape {
+      position: relative;
+      padding: 22px 20px;
+      border-radius: 16px;
+      background: var(--fond);
+      counter-increment: etape;
+    }
+    .numero-etape {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: var(--or-doux);
+      color: var(--bleu-nuit);
+      font-weight: 800;
+    }
+    .etape h3 {
+      margin: 0 0 7px;
+      color: var(--bleu-nuit);
+      font-size: 1rem;
+    }
+    .etape p {
+      margin: 0;
+      color: var(--texte-doux);
+      font-size: 0.91rem;
+    }
+
+    .appel-action {
+      padding: 48px 0;
+      background: var(--bleu-nuit);
+      color: var(--blanc);
+    }
+    .appel-action-interieur {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .appel-action .surtitre { margin-bottom: 10px; }
+    .appel-action h2 {
+      max-width: 650px;
+      margin: 0 0 8px;
+      color: var(--blanc);
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      line-height: 1.2;
+    }
+    .appel-action p:not(.surtitre) {
+      margin: 0;
+      color: rgba(255,255,255,0.78);
+    }
+    .appel-action .bouton { flex-shrink: 0; }
+    .section-demande { background: var(--fond); }
+    .formulaire-carte {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 30px;
+      border: 1px solid var(--bordure);
+      border-radius: 22px;
+      background: var(--blanc);
+      box-shadow: var(--ombre);
+    }
+    .formulaire-carte h2 {
+      margin: 0 0 8px;
+      color: var(--bleu-nuit);
+      font-size: 1.7rem;
+    }
+    .formulaire-intro {
+      margin: 0 0 24px;
+      color: var(--texte-doux);
+    }
+    .groupe-champ { margin-bottom: 18px; }
+    .groupe-champ label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--bleu-nuit);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .groupe-champ input {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border: 1px solid var(--bordure);
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      color: var(--texte);
+    }
+    .groupe-champ input:focus {
+      border-color: var(--or-doux);
+      box-shadow: 0 0 0 3px rgba(217, 166, 58, 0.18);
+    }
+    .formulaire-carte .bouton { width: 100%; }
+    .message-formulaire {
+      min-height: 22px;
+      margin: 12px 0 0;
+      color: var(--texte-doux);
+      font-size: 0.86rem;
+    }
+
+    .pied-page {
+      padding: 28px 0;
+      background: var(--bleu-nuit);
+      color: rgba(255,255,255,0.78);
+    }
+    .pied-page-interieur {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pied-page .logo { color: var(--blanc); }
+    .pied-page .logo-symbole {
+      background: rgba(255,255,255,0.16);
+    }
+    .copyright {
+      margin: 0;
+      font-size: 0.83rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero { padding: 42px 0 48px; }
+      .hero-grille { grid-template-columns: 1fr; gap: 24px; }
+      .hero { background-position: center; }
+      .illustration { min-height: 280px; }
+      .appel-action-interieur { align-items: flex-start; flex-direction: column; }
+      .fonctionnalites { grid-template-columns: 1fr; }
+      .etapes { grid-template-columns: 1fr; }
+      section { padding: 54px 0; }
+    }
+    @media (max-width: 520px) {
+      .conteneur { width: min(100% - 30px, 1120px); }
+      .barre-navigation { min-height: 64px; }
+      .lien-navigation { display: none; }
+      .barre-navigation > .bouton { min-height: 42px; padding: 9px 13px; font-size: 0.86rem; }
+      .hero { padding: 48px 0 54px; }
+      h1 { font-size: 2.35rem; letter-spacing: -1.2px; }
+      .hero-description { font-size: 1rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .bouton { width: 100%; }
+      .appel-action .bouton { width: 100%; }
+      .illustration { min-height: 260px; }
+      .illustration-carte { padding: 22px 18px; }
+      .pastille { padding: 8px 10px; font-size: 0.75rem; }
+      .pastille-haut { right: -2px; }
+      .pastille-bas { left: -2px; }
+      .formulaire-carte { padding: 23px 18px; }
+      .pied-page-interieur { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur barre-navigation">
+      <a class="logo" href="#accueil" aria-label="PastorConnect, accueil">
+        <span class="logo-symbole" aria-hidden="true"><svg viewBox="0 0 40 40" role="img" aria-label=""><path d="M20 4v32M11 13h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M20 4 24 8M20 4 16 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 29c3.5 4.2 8 6.3 13 6.3S29.5 33.2 33 29" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1" opacity=".35" fill="none"/></svg></span>
+        <span>PastorConnect</span>
+      </a>
+      <a class="lien-navigation" href="#accueil">Accueil</a>
+      <a class="lien-navigation" href="#fonctionnalites">Découvrir les services</a>
+      <a class="bouton" href="#demande">Demander un rendez-vous</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="conteneur hero-grille">
+        <div>
+          <p class="surtitre">Le lien reste vivant</p>
+          <h1>Restez proche de votre pasteur, où que vous soyez.</h1>
+          <p class="hero-description">
+            PastorConnect facilite les demandes de rendez-vous et les échanges à distance
+            entre les fidèles et leur pasteur. La distance ne doit pas empêcher le dialogue.
+          </p>
+          <div class="hero-actions">
+            <a class="bouton" href="#demande">Demander un rendez-vous <svg class="icone-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+            <a class="bouton bouton-secondaire" href="#fonctionnalites">Découvrir les services</a>
+          </div>
+          <p class="note-securite">Une démarche simple : indiquez vos coordonnées pour prendre contact.</p>
+        </div>
+
+        <div class="illustration" aria-label="Illustration symbolisant un échange à distance">
+          <div class="illustration-carte">
+            <div class="illustration-icone" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 48 48"><path d="M15 8h18a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5Z"/><path d="M18 14h12M18 20h8M18 29l4 4 9-10"/><path d="M19 4h10"/></svg></div>
+            <h2>Un échange, même à distance</h2>
+            <p>Préparez un moment de discussion avec votre pasteur, depuis votre téléphone ou votre ordinateur.</p>
+          </div>
+          <div class="pastille pastille-haut"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h3M8 16.5h3"/></svg> Rendez-vous</div>
+          <div class="pastille pastille-bas"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13v-1a8.5 8.5 0 0 1 17 0v1"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19c-.8 1.5-2.2 2-4.5 2"/></svg> Échange à distance</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fonctionnalites">
+      <div class="conteneur">
+        <div class="titre-section">
+          <p class="surtitre">Ce que propose PastorConnect</p>
+          <h2>Garder le contact devient plus simple</h2>
+          <p>Les fonctionnalités essentielles pour organiser un rendez-vous et échanger à distance.</p>
+        </div>
+
+        <div class="fonctionnalites">
+          <article class="carte-fonctionnalite">
+            <div class="icone-fonctionnalite" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3 9.5h18M8 13h3M8 16.5h3M14.5 13h2"/></svg></div>
+            <h3>Planification de rendez-vous</h3>
+            <p>Transmettez votre nom et votre numéro WhatsApp pour prendre contact avec le pasteur et convenir d'un créneau.</p>
+          </article>
+          <article class="carte-fonctionnalite">
+            <div class="icone-fonctionnalite" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24"><path d="M3.5 13v-1a8.5 8.5 0 0 1 17 0v1"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19c-.8 1.5-2.2 2-4.5 2"/></svg></div>
+            <h3>Consultation à distance</h3>
+            <p>Retrouvez votre pasteur à distance pour un échange audio, avec la possibilité de passer en vidéo.</p>
+          </article>
+          <article class="carte-fonctionnalite">
+            <div class="icone-fonctionnalite" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24"><path d="m8.5 12.5 2.2 2.2a2 2 0 0 0 2.8 0l4.7-4.7"/><path d="m3 9 4-4 4 2-3 3-3 3-2-4ZM21 9l-4-4-4 2 3 3 3 3 2-4Z"/><path d="m8 15 2 2M6.5 17l1.5 1.5M16 15l-2 2"/></svg></div>
+            <h3>Accompagnement pastoral</h3>
+            <p>Gardez un moyen de communiquer avec votre pasteur, même lorsque vous êtes éloigné de votre communauté.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="parcours">
+      <div class="conteneur">
+        <div class="titre-section">
+          <p class="surtitre">Comment ça marche ?</p>
+          <h2>Trois étapes pour organiser votre échange</h2>
+          <p>Vous pouvez commencer votre demande en quelques instants.</p>
+        </div>
+        <div class="etapes">
+          <article class="etape">
+            <div class="numero-etape">1</div>
+            <h3>Renseignez vos coordonnées</h3>
+            <p>Indiquez votre nom et votre numéro WhatsApp dans le formulaire.</p>
+          </article>
+          <article class="etape">
+            <div class="numero-etape">2</div>
+            <h3>Contactez le pasteur</h3>
+            <p>Votre demande est préparée dans WhatsApp pour vous permettre de prendre contact.</p>
+          </article>
+          <article class="etape">
+            <div class="numero-etape">3</div>
+            <h3>Convenez d'un créneau</h3>
+            <p>Échangez avec le pasteur pour choisir la date et l'heure du rendez-vous.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="appel-action" aria-labelledby="titre-appel-action">
+      <div class="conteneur appel-action-interieur">
+        <div>
+          <p class="surtitre">Gardons le lien</p>
+          <h2 id="titre-appel-action">Un échange avec votre pasteur est à portée de main.</h2>
+          <p>Faites le premier pas : transmettez vos coordonnées pour demander un rendez-vous.</p>
+        </div>
+        <a class="bouton" href="#demande">Commencer ma demande <svg class="icone-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section-demande" id="demande">
+      <div class="conteneur">
+        <div class="formulaire-carte">
+          <h2>Demander un rendez-vous</h2>
+          <p class="formulaire-intro">Remplissez ces deux informations pour préparer votre message au pasteur.</p>
+          <form id="formulaire-rendez-vous">
+            <div class="groupe-champ">
+              <label for="nom">Votre nom</label>
+              <input id="nom" name="nom" type="text" autocomplete="name" placeholder="Ex. : Jean Kossi" required>
+            </div>
+            <div class="groupe-champ">
+              <label for="whatsapp">Votre numéro WhatsApp</label>
+              <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex. : +229 01 00 00 00 00" required>
+            </div>
+            <button class="bouton" type="submit">Continuer sur WhatsApp <svg class="icone-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+            <p class="message-formulaire" id="message-formulaire" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied-page">
+    <div class="conteneur pied-page-interieur">
+      <a class="logo" href="#accueil">
+        <span class="logo-symbole" aria-hidden="true"><svg viewBox="0 0 40 40" role="img" aria-label=""><path d="M20 4v32M11 13h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M20 4 24 8M20 4 16 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 29c3.5 4.2 8 6.3 13 6.3S29.5 33.2 33 29" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1" opacity=".35" fill="none"/></svg></span>
+        <span>PastorConnect</span>
+      </a>
+      <p class="copyright">© <span id="annee"></span> PastorConnect. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script>
+    // À compléter avec le numéro WhatsApp réel du pasteur, au format international.
+    // Exemple de format pour le Bénin : 229XXXXXXXX (sans +, espace ni tiret).
+    const numeroWhatsAppPasteur = "22996224713";
+
+    const formulaire = document.getElementById("formulaire-rendez-vous");
+    const messageFormulaire = document.getElementById("message-formulaire");
+
+    document.getElementById("annee").textContent = new Date().getFullYear();
+
+    formulaire.addEventListener("submit", function (evenement) {
+      evenement.preventDefault();
+
+      const nom = document.getElementById("nom").value.trim();
+      const whatsapp = document.getElementById("whatsapp").value.trim();
+
+      if (!nom || !whatsapp) {
+        messageFormulaire.textContent = "Veuillez renseigner votre nom et votre numéro WhatsApp.";
+        return;
+      }
+
+      if (!numeroWhatsAppPasteur) {
+        messageFormulaire.textContent = "Le numéro WhatsApp du pasteur doit d'abord être ajouté dans le code par l'administrateur.";
+        return;
+      }
+
+      const texte = "Bonjour Pasteur, je souhaite demander un rendez-vous. Je m'appelle : "
+        + nom + " et mon numéro WhatsApp est : " + whatsapp;
+      const lienWhatsApp = "https://wa.me/" + numeroWhatsAppPasteur + "?text=" + encodeURIComponent(texte);
+
+      window.open(lienWhatsApp, "_blank", "noopener,noreferrer");
+      messageFormulaire.textContent = "Votre demande est prête dans WhatsApp. Envoyez le message pour contacter le pasteur.";
+    });
+  </script>
+</body>
+</html>
