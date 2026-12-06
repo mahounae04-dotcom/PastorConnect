@@ -2,14 +2,19 @@
 require("dotenv").config();
 
 const express = require("express");
+const cors = require("cors");
 const supabase = require("./supabase");
 const { connecterPasteur } = require("./auth");
 
 const app = express();
+app.use(cors());
 
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use(cors({
+  origin: "https://pastorconnect-eight.vercel.app"
+}));
 
 // Vérification du serveur
 app.get("/", (req, res) => {
@@ -84,6 +89,50 @@ app.post("/api/pasteur/connexion", async (req, res) => {
 
   } catch (error) {
     console.error("Erreur de connexion du pasteur.");
+
+    res.status(500).json({
+      message: "Une erreur interne est survenue."
+    });
+  }
+});
+
+// Enregistrer une demande de rendez-vous
+app.post("/api/rendezvous", async (req, res) => {
+  try {
+    const { nom_fidele, whatsapp } = req.body;
+
+    if (
+      typeof nom_fidele !== "string" ||
+      typeof whatsapp !== "string" ||
+      !nom_fidele.trim() ||
+      !whatsapp.trim()
+    ) {
+      return res.status(400).json({
+        message: "Le nom et le numéro WhatsApp sont obligatoires."
+      });
+    }
+
+    const { error } = await supabase
+      .from("rendezvous")
+      .insert({
+        nom_fidele: nom_fidele.trim(),
+        whatsapp: whatsapp.trim()
+      });
+
+    if (error) {
+      console.error("Erreur Supabase lors de l'enregistrement.");
+
+      return res.status(500).json({
+        message: "Impossible d'enregistrer la demande."
+      });
+    }
+
+    res.status(201).json({
+      message: "Demande de rendez-vous enregistrée."
+    });
+
+  } catch (error) {
+    console.error("Erreur serveur lors de l'enregistrement.");
 
     res.status(500).json({
       message: "Une erreur interne est survenue."
