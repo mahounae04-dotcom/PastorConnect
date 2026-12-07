@@ -1020,7 +1020,7 @@
   </footer>
 
   <!-- Bibliothèque Supabase JS (CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
 
   <!-- JAVASCRIPT -->
   <script>
@@ -1028,9 +1028,7 @@
     // CONFIGURATION SUPABASE : renseigner l'URL du projet
     // et la clé publique (publishable / anon), jamais une clé secrète.
     // =====================================================
-    const SUPABASE_URL = "https://bmpgwmququvsalyvopht.supabase.co";
-    const SUPABASE_PUBLIC_KEY = "sb_publishable_8mueMziD_ahkBGK1A-L6fg_sOuSdH8Y";
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLIC_KEY);
+    
 
     // Numéro WhatsApp du pasteur au format international, sans + ni espaces.
     const numeroWhatsAppPasteur = "22996224713";
@@ -1045,13 +1043,15 @@
     async function chargerDisponibilites() {
       affichageDisponibilites.textContent = "Chargement des disponibilités...";
       try {
-        const { data, error } = await supabaseClient
-          .from("disponibilites")
-          .select("debut, fin")
-          .eq("disponible", true)
-          .order("debut", { ascending: true });
+        const reponse = await fetch(
+  "https://pastorconnect-aeql.onrender.com/api/disponibilites"
+);
 
-        if (error) throw error;
+if (!reponse.ok) {
+  throw new Error("Erreur lors du chargement des disponibilités.");
+}
+
+const data = await reponse.json();;
         if (!data || data.length === 0) {
           affichageDisponibilites.textContent = "Aucun créneau disponible n'est actuellement affiché. Contactez le pasteur via WhatsApp pour convenir d'un rendez-vous.";
           return;
@@ -1087,15 +1087,28 @@
       const boutonEnvoyer = formulaire.querySelector('button[type="submit"]');
       boutonEnvoyer.disabled = true;
       boutonEnvoyer.textContent = "Enregistrement en cours...";
-      messageFormulaire.textContent = "Enregistrement de votre demande...";
+            messageFormulaire.textContent = "Enregistrement de votre demande...";
 
       try {
-        // Enregistre la demande. La date reste NULL : le rendez-vous
-        // sera convenu avec le pasteur, conformément au PRD.
-        const { error } = await supabaseClient
-          .from("rendezvous")
-          .insert({ nom_fidele: nom, whatsapp: whatsapp });
-        if (error) throw error;
+        // Enregistre la demande auprès du backend Render.
+const reponse = await fetch(
+  "https://pastorconnect-aeql.onrender.com/api/rendezvous",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      nom_fidele: nom,
+      whatsapp: whatsapp
+    })
+  }
+);
+
+if (!reponse.ok) {
+  const resultat = await reponse.json();
+  throw new Error(resultat.message || "Erreur lors de l'enregistrement.");
+}
 
         const texte = "Bonjour Pasteur, je souhaite demander un rendez-vous. Je m'appelle : "
           + nom + " et mon numéro WhatsApp est : " + whatsapp;
