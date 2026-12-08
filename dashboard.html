@@ -213,76 +213,158 @@
       <p>Gérez vos rendez-vous et vos disponibilités depuis cet espace.</p>
     </section>
 
-    <section class="statistiques">
-      <article class="carte">
-        <h2>Demandes reçues</h2>
-        <div class="valeur">—</div>
-      </article>
+    
+<section class="statistiques">
+  <article class="carte">
+    <h2>Demandes reçues</h2>
+    <div class="valeur" id="nombreDemandes">—</div>
+  </article>
 
-      <article class="carte">
-        <h2>Rendez-vous à venir</h2>
-        <div class="valeur">—</div>
-      </article>
+  <article class="carte">
+    <h2>Rendez-vous à venir</h2>
+    <div class="valeur" id="nombreRendezVous">—</div>
+  </article>
 
-      <article class="carte">
-        <h2>Disponibilités</h2>
-        <div class="valeur">—</div>
-      </article>
-    </section>
+  <article class="carte">
+    <h2>Disponibilités</h2>
+    <div class="valeur">—</div>
+  </article>
+</section>
 
-    <section class="section-actions">
-      <h2>Gestion de votre espace</h2>
-      <div class="message">
-        La gestion des rendez-vous et des disponibilités sera bientôt disponible ici.
-      </div>
-    </section>
+<section class="section-actions">
+  <h2>Demandes de rendez-vous</h2>
+  <div class="message" id="listeDemandes">
+    Chargement des demandes...
+  </div>
+</section>
+
   </main>
 
-  <script>
-    const contenu = document.getElementById("contenu");
-    const accessToken = sessionStorage.getItem("pastorAccessToken");
+  
+<script>
+const contenu = document.getElementById("contenu");
+const accessToken = sessionStorage.getItem("pastorAccessToken");
 
-    async function verifierAcces() {
-      if (!accessToken) {
-        window.location.replace("connexion.html");
-        return;
-      }
+const adresseAPI = "https://pastorconnect-aeql.onrender.com";
 
-      try {
-        const reponse = await fetch(
-          "https://pastorconnect-aeql.onrender.com/api/pasteur/profil",
-          {
-            method: "GET",
-            headers: {
-              "Authorization": `Bearer ${accessToken}`
-            }
-          }
-        );
+async function verifierAcces() {
+  if (!accessToken) {
+    window.location.replace("connexion.html");
+    return;
+  }
 
-        const resultat = await reponse.json();
-
-        if (!reponse.ok) {
-          throw new Error(resultat.message || "Session invalide.");
+  try {
+    const reponse = await fetch(
+      `${adresseAPI}/api/pasteur/profil`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`
         }
-
-        // L'accès est confirmé.
-        // Le tableau de bord peut être affiché.
-
-      } catch (error) {
-        sessionStorage.removeItem("pastorAccessToken");
-
-        contenu.innerHTML = `
-          <section class="erreur">
-            <h1>Accès non autorisé</h1>
-            <p>Votre session a expiré ou n'est plus valide.</p>
-            <a href="connexion.html">Retour à la connexion</a>
-          </section>
-        `;
       }
+    );
+
+    const resultat = await reponse.json();
+
+    if (!reponse.ok) {
+      throw new Error("Session invalide.");
     }
 
-    verifierAcces();
-  </script>
+    await chargerDemandes();
+
+  } catch (error) {
+    sessionStorage.removeItem("pastorAccessToken");
+
+    contenu.innerHTML = `
+      <section class="erreur">
+        <h1>Accès non autorisé</h1>
+        <p>Votre session a expiré ou n'est plus valide.</p>
+        <a href="connexion.html">Retour à la connexion</a>
+      </section>
+    `;
+  }
+}
+
+async function chargerDemandes() {
+  const listeDemandes = document.getElementById("listeDemandes");
+  const nombreDemandes = document.getElementById("nombreDemandes");
+  const nombreRendezVous = document.getElementById("nombreRendezVous");
+
+  try {
+    const reponse = await fetch(
+      `${adresseAPI}/api/pasteur/rendezvous`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`
+        }
+      }
+    );
+
+    const demandes = await reponse.json();
+
+    if (!reponse.ok) {
+      throw new Error(
+        demandes.message || "Impossible de charger les demandes."
+      );
+    }
+
+    nombreDemandes.textContent = demandes.length;
+
+    const aujourdHui = new Date();
+    aujourdHui.setHours(0, 0, 0, 0);
+
+    const demandesAVenir = demandes.filter((demande) => {
+      if (!demande.date_rendezvous) return false;
+
+      const date = new Date(demande.date_rendezvous + "T00:00:00");
+
+      return !isNaN(date.getTime()) && date >= aujourdHui;
+    });
+
+    nombreRendezVous.textContent = demandesAVenir.length;
+
+    listeDemandes.textContent = "";
+
+    if (demandes.length === 0) {
+      listeDemandes.textContent =
+        "Aucune demande de rendez-vous pour le moment.";
+      return;
+    }
+
+    demandes.forEach((demande) => {
+      const carte = document.createElement("article");
+      carte.className = "carte";
+
+      const titre = document.createElement("h2");
+      titre.textContent = demande.nom_fidele || "Nom non renseigné";
+
+      const whatsapp = document.createElement("p");
+      whatsapp.textContent =
+        "WhatsApp : " + (demande.whatsapp || "Non renseigné");
+
+      const dateDemande = document.createElement("p");
+      dateDemande.textContent = "Demande reçue : " +
+        (demande.created_at
+          ? new Date(demande.created_at).toLocaleString("fr-FR")
+          : "Date non renseignée");
+
+      const dateRendezVous = document.createElement("p");
+      dateRendezVous.textContent = "Date du rendez-vous : " +
+        (demande.date_rendezvous
+          ? new Date(demande.date_rendezvous + "T00:00:00").toLocaleDateString("fr-FR")
+          : "Pas encore définie");
+
+      carte.append(titre, whatsapp, dateDemande, dateRendezVous);
+      listeDemandes.appendChild(carte);
+    });
+
+  } catch (error) {
+    listeDemandes.textContent =
+      error.message || "Une erreur est survenue lors du chargement.";
+  }
+}
+
+verifierAcces();
+</script>
 
 </body>
 </html>

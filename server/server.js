@@ -6,7 +6,7 @@ const cors = require("cors");
 const supabase = require("./supabase");
 const { connecterPasteur, verifierPasteur } = require("./auth");
 const app = express();
-
+const { createClient } = require("@supabase/supabase-js");
 const PORT = process.env.PORT || 3000;
 // Vérifier l'identité du pasteur
 async function protegerEspacePasteur(req, res, next) {
@@ -140,6 +140,50 @@ app.get("/api/pasteur/profil", protegerEspacePasteur, (req, res) => {
     }
   });
 });
+// Consulter les demandes de rendez-vous du pasteur
+app.get(
+  "/api/pasteur/rendezvous",
+  protegerEspacePasteur,
+  async (req, res) => {
+    try {
+      // Créer un client Supabase utilisant le jeton du pasteur
+      const supabasePasteur = createClient(
+        process.env.SUPABASE_URL,
+        process.env.SUPABASE_ANON_KEY,
+        {
+          global: {
+            headers: {
+              Authorization: req.headers.authorization
+            }
+          }
+        }
+      );
+
+      // Récupérer les demandes
+      const { data, error } = await supabasePasteur
+        .from("rendezvous")
+        .select("*")
+        .order("id", { ascending: false });
+
+      if (error) {
+        console.error("Erreur Supabase lors de la lecture des demandes.");
+
+        return res.status(500).json({
+          message: "Impossible de récupérer les demandes."
+        });
+      }
+
+      res.status(200).json(data);
+
+    } catch (error) {
+      console.error("Erreur serveur lors de la lecture des demandes.");
+
+      res.status(500).json({
+        message: "Une erreur interne est survenue."
+      });
+    }
+  }
+);
 // Enregistrer une demande de rendez-vous
 app.post("/api/rendezvous", async (req, res) => {
   try {
