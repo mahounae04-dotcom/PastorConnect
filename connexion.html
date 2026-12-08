@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142B4D">
+  <meta name="description" content="Espace de connexion sécurisé du pasteur PastorConnect.">
+
+  <title>Connexion du pasteur — PastorConnect</title>
+
+  <style>
+    :root {
+      --bleu-nuit: #142B4D;
+      --or-doux: #D9A63A;
+      --fond: #F7F8FA;
+      --blanc: #FFFFFF;
+      --texte: #263449;
+      --texte-doux: #718096;
+      --bordure: #E5E9EF;
+      --rayon: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--fond);
+      color: var(--texte);
+      font-family: Arial, sans-serif;
+    }
+
+    .conteneur {
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 24px;
+      background: var(--blanc);
+      border: 1px solid var(--bordure);
+      border-radius: var(--rayon);
+      box-shadow: 0 12px 35px rgba(20, 43, 77, 0.08);
+    }
+
+    .logo {
+      text-align: center;
+      color: var(--bleu-nuit);
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: var(--or-doux);
+    }
+
+    h1 {
+      margin: 28px 0 8px;
+      color: var(--bleu-nuit);
+      font-size: 25px;
+      text-align: center;
+    }
+
+    .description {
+      margin-bottom: 28px;
+      color: var(--texte-doux);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      min-height: 48px;
+      margin-bottom: 20px;
+      padding: 12px;
+      border: 1px solid var(--bordure);
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    input:focus {
+      outline: 2px solid var(--or-doux);
+      border-color: var(--or-doux);
+    }
+
+    button {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 10px;
+      background: var(--bleu-nuit);
+      color: var(--blanc);
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .retour {
+      display: block;
+      margin-top: 24px;
+      color: var(--bleu-nuit);
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .message {
+      margin-top: 16px;
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="conteneur">
+    <div class="logo">Pastor<span>Connect</span></div>
+
+    <h1>Espace pasteur</h1>
+
+    <p class="description">
+      Connectez-vous pour gérer vos disponibilités et vos rendez-vous.
+    </p>
+
+    <form id="formulaireConnexion">
+      <label for="email">Adresse e-mail</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Votre adresse e-mail"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">Mot de passe</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Votre mot de passe"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit">Se connecter</button>
+
+      <p id="messageConnexion" class="message" aria-live="polite"></p>
+    </form>
+
+    <a href="index.html" class="retour">← Retour à l'accueil</a>
+  </main>
+
+  </main>
+
+  <script>
+    const formulaireConnexion = document.getElementById("formulaireConnexion");
+    const messageConnexion = document.getElementById("messageConnexion");
+
+    formulaireConnexion.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const bouton = formulaireConnexion.querySelector("button");
+
+      bouton.disabled = true;
+      bouton.textContent = "Connexion en cours...";
+      messageConnexion.textContent = "";
+
+      try {
+        const reponse = await fetch(
+          "https://pastorconnect-aeql.onrender.com/api/pasteur/connexion",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, password })
+          }
+        );
+
+        const resultat = await reponse.json();
+
+        if (!reponse.ok) {
+          throw new Error(resultat.message || "Connexion impossible.");
+        }
+
+        messageConnexion.textContent = "Connexion réussie.";
+      } catch (error) {
+        messageConnexion.textContent =
+          error.message || "Une erreur est survenue.";
+      } finally {
+        bouton.disabled = false;
+        bouton.textContent = "Se connecter";
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+</body>
+</html>

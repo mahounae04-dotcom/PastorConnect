@@ -24,6 +24,15 @@ async function connecterPasteur(email, password) {
 }
 
 // Exporter la fonction
+// Vérifier l'identité du pasteur à partir de son jeton
+async function verifierPasteur(token) {
+  const { data, error } = await supabaseAuth.auth.getUser(token);
+
+  return { data, error };
+}
+
+// Exporter les fonctions
 module.exports = {
-  connecterPasteur
+  connecterPasteur,
+  verifierPasteur
 };
