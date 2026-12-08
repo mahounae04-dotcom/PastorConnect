@@ -164,51 +164,77 @@
   </main>
 
   <script>
-    const formulaireConnexion = document.getElementById("formulaireConnexion");
-    const messageConnexion = document.getElementById("messageConnexion");
+  const formulaireConnexion = document.getElementById("formulaireConnexion");
+  const messageConnexion = document.getElementById("messageConnexion");
 
-    formulaireConnexion.addEventListener("submit", async (event) => {
-      event.preventDefault();
+  formulaireConnexion.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      const bouton = formulaireConnexion.querySelector("button");
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const bouton = formulaireConnexion.querySelector("button");
 
-      bouton.disabled = true;
-      bouton.textContent = "Connexion en cours...";
-      messageConnexion.textContent = "";
+    bouton.disabled = true;
+    bouton.textContent = "Connexion en cours...";
+    messageConnexion.textContent = "";
 
-      try {
-        const reponse = await fetch(
-          "https://pastorconnect-aeql.onrender.com/api/pasteur/connexion",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ email, password })
-          }
-        );
-
-        const resultat = await reponse.json();
-
-        if (!reponse.ok) {
-          throw new Error(resultat.message || "Connexion impossible.");
+    try {
+      // 1. Connexion avec Supabase
+      const reponse = await fetch(
+        "https://pastorconnect-aeql.onrender.com/api/pasteur/connexion",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email, password })
         }
+      );
 
-        messageConnexion.textContent = "Connexion réussie.";
-      } catch (error) {
-        messageConnexion.textContent =
-          error.message || "Une erreur est survenue.";
-      } finally {
-        bouton.disabled = false;
-        bouton.textContent = "Se connecter";
+      const resultat = await reponse.json();
+
+      if (!reponse.ok) {
+        throw new Error(resultat.message || "Connexion impossible.");
       }
-    });
-  </script>
 
-</body>
-</html>
+      // 2. Vérifier la présence du jeton
+      const accessToken = resultat.session?.access_token;
 
+      if (!accessToken) {
+        throw new Error("Jeton de connexion introuvable.");
+      }
+
+      // 3. Vérifier l'accès à l'espace pasteur
+      const profilReponse = await fetch(
+        "https://pastorconnect-aeql.onrender.com/api/pasteur/profil",
+        {
+          method: "GET",
+          headers: {
+            "Authorization": `Bearer ${accessToken}`
+          }
+        }
+      );
+
+      const profil = await profilReponse.json();
+
+      if (!profilReponse.ok) {
+        throw new Error(
+          profil.message || "Accès à l'espace pasteur refusé."
+        );
+      }
+
+      // 4. Confirmation finale
+      messageConnexion.textContent =
+        "Connexion et accès sécurisé confirmés.";
+
+    } catch (error) {
+      messageConnexion.textContent =
+        error.message || "Une erreur est survenue.";
+    } finally {
+      bouton.disabled = false;
+      bouton.textContent = "Se connecter";
+    }
+  });
+</script>
 </body>
 </html>
