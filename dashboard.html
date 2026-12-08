@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142B4D">
+  <meta name="description" content="Tableau de bord de PastorConnect">
+
+  <title>PastorConnect — Espace Pasteur</title>
+
+  <style>
+    :root {
+      --bleu-nuit: #142B4D;
+      --or-doux: #D9A63A;
+      --fond: #F7F8FA;
+      --blanc: #FFFFFF;
+      --texte: #263449;
+      --texte-doux: #718096;
+      --bordure: #E5E9EF;
+      --rayon: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--fond);
+      color: var(--texte);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: var(--bleu-nuit);
+      color: var(--blanc);
+      padding: 20px 24px;
+    }
+
+    .entete {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: var(--or-doux);
+    }
+
+    .badge-espace {
+      color: var(--blanc);
+      font-size: 14px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    .bienvenue {
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      color: var(--bleu-nuit);
+      font-size: 27px;
+    }
+
+    .bienvenue p {
+      margin: 0;
+      color: var(--texte-doux);
+      line-height: 1.6;
+    }
+
+    .statistiques {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .carte {
+      padding: 24px;
+      background: var(--blanc);
+      border: 1px solid var(--bordure);
+      border-radius: var(--rayon);
+      box-shadow: 0 8px 25px rgba(20, 43, 77, 0.05);
+    }
+
+    .carte h2 {
+      margin: 0 0 12px;
+      color: var(--texte-doux);
+      font-size: 16px;
+      font-weight: normal;
+    }
+
+    .valeur {
+      color: var(--bleu-nuit);
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .section-actions {
+      margin-top: 30px;
+    }
+
+    .section-actions h2 {
+      color: var(--bleu-nuit);
+      font-size: 21px;
+    }
+
+    .message {
+      padding: 20px;
+      background: var(--blanc);
+      border: 1px solid var(--bordure);
+      border-radius: 14px;
+      color: var(--texte-doux);
+      line-height: 1.6;
+    }
+
+    .bouton-deconnexion {
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid var(--or-doux);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--blanc);
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .erreur {
+      max-width: 500px;
+      margin: 60px auto;
+      padding: 24px;
+      background: var(--blanc);
+      border: 1px solid var(--bordure);
+      border-radius: var(--rayon);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .erreur h1 {
+      font-size: 22px;
+    }
+
+    .erreur a {
+      color: var(--bleu-nuit);
+      font-weight: bold;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 18px 16px;
+      }
+
+      .entete {
+        align-items: flex-start;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .badge-espace {
+        font-size: 13px;
+      }
+
+      main {
+        margin-top: 26px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .statistiques {
+        grid-template-columns: 1fr;
+      }
+
+      .carte {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="entete">
+      <div class="logo">Pastor<span>Connect</span></div>
+      <div class="badge-espace">Espace Pasteur</div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="bienvenue">
+      <h1>Bienvenue dans votre espace</h1>
+      <p>Gérez vos rendez-vous et vos disponibilités depuis cet espace.</p>
+    </section>
+
+    <section class="statistiques">
+      <article class="carte">
+        <h2>Demandes reçues</h2>
+        <div class="valeur">—</div>
+      </article>
+
+      <article class="carte">
+        <h2>Rendez-vous à venir</h2>
+        <div class="valeur">—</div>
+      </article>
+
+      <article class="carte">
+        <h2>Disponibilités</h2>
+        <div class="valeur">—</div>
+      </article>
+    </section>
+
+    <section class="section-actions">
+      <h2>Gestion de votre espace</h2>
+      <div class="message">
+        La gestion des rendez-vous et des disponibilités sera bientôt disponible ici.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const contenu = document.getElementById("contenu");
+    const accessToken = sessionStorage.getItem("pastorAccessToken");
+
+    async function verifierAcces() {
+      if (!accessToken) {
+        window.location.replace("connexion.html");
+        return;
+      }
+
+      try {
+        const reponse = await fetch(
+          "https://pastorconnect-aeql.onrender.com/api/pasteur/profil",
+          {
+            method: "GET",
+            headers: {
+              "Authorization": `Bearer ${accessToken}`
+            }
+          }
+        );
+
+        const resultat = await reponse.json();
+
+        if (!reponse.ok) {
+          throw new Error(resultat.message || "Session invalide.");
+        }
+
+        // L'accès est confirmé.
+        // Le tableau de bord peut être affiché.
+
+      } catch (error) {
+        sessionStorage.removeItem("pastorAccessToken");
+
+        contenu.innerHTML = `
+          <section class="erreur">
+            <h1>Accès non autorisé</h1>
+            <p>Votre session a expiré ou n'est plus valide.</p>
+            <a href="connexion.html">Retour à la connexion</a>
+          </section>
+        `;
+      }
+    }
+
+    verifierAcces();
+  </script>
+
+</body>
+</html>

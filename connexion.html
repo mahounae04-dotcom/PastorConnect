@@ -222,6 +222,8 @@
           profil.message || "Accès à l'espace pasteur refusé."
         );
       }
+      sessionStorage.setItem("pastorAccessToken", accessToken);
+window.location.href = "dashboard.html";
 
       // 4. Confirmation finale
       messageConnexion.textContent =
