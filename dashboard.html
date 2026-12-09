@@ -116,7 +116,7 @@
       margin-top: 30px;
     }
 
-    .section-actions h2 {
+    .section-actions > h2 {
       color: var(--bleu-nuit);
       font-size: 21px;
     }
@@ -128,6 +128,119 @@
       border-radius: 14px;
       color: var(--texte-doux);
       line-height: 1.6;
+    }
+
+    .formulaire-disponibilite {
+      display: grid;
+      gap: 18px;
+    }
+
+    .champ {
+      display: grid;
+      gap: 8px;
+    }
+
+    .champ label {
+      color: var(--texte);
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .champ input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1px solid var(--bordure);
+      border-radius: 10px;
+      background: var(--blanc);
+      color: var(--texte);
+      font-size: 16px;
+    }
+
+    .bouton {
+      min-height: 46px;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--bleu-nuit);
+      color: var(--blanc);
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .bouton:hover {
+      opacity: 0.92;
+    }
+
+    .bouton:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .bouton-secondaire {
+      background: #E9EDF3;
+      color: var(--bleu-nuit);
+      border: 1px solid var(--bordure);
+    }
+
+    .bouton-supprimer {
+      background: #A83232;
+      color: var(--blanc);
+    }
+
+    .actions-carte {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .actions-carte .bouton {
+      flex: 1;
+    }
+
+    .carte-disponibilite {
+      margin-bottom: 14px;
+    }
+
+    .carte-disponibilite h3 {
+      margin: 0 0 12px;
+      color: var(--bleu-nuit);
+      font-size: 18px;
+    }
+
+    .carte-disponibilite p {
+      margin: 7px 0;
+      line-height: 1.5;
+    }
+
+    .formulaire-modification {
+      display: grid;
+      gap: 14px;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid var(--bordure);
+    }
+
+    .message-retour {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      line-height: 1.5;
+    }
+
+    .message-succes {
+      display: block;
+      background: #E7F5EB;
+      color: #24643A;
+    }
+
+    .message-erreur {
+      display: block;
+      background: #FCEAEA;
+      color: #9B2525;
     }
 
     .bouton-deconnexion {
@@ -194,6 +307,14 @@
       .carte {
         padding: 20px;
       }
+
+      .actions-carte {
+        flex-direction: column;
+      }
+
+      .actions-carte .bouton {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -208,44 +329,180 @@
   </header>
 
   <main id="contenu">
+
     <section class="bienvenue">
       <h1>Bienvenue dans votre espace</h1>
       <p>Gérez vos rendez-vous et vos disponibilités depuis cet espace.</p>
     </section>
 
-    
-<section class="statistiques">
-  <article class="carte">
-    <h2>Demandes reçues</h2>
-    <div class="valeur" id="nombreDemandes">—</div>
-  </article>
+    <section class="statistiques">
 
-  <article class="carte">
-    <h2>Rendez-vous à venir</h2>
-    <div class="valeur" id="nombreRendezVous">—</div>
-  </article>
+      <article class="carte">
+        <h2>Demandes reçues</h2>
+        <div class="valeur" id="nombreDemandes">—</div>
+      </article>
 
-  <article class="carte">
-    <h2>Disponibilités</h2>
-    <div class="valeur">—</div>
-  </article>
-</section>
+      <article class="carte">
+        <h2>Rendez-vous à venir</h2>
+        <div class="valeur" id="nombreRendezVous">—</div>
+      </article>
 
-<section class="section-actions">
-  <h2>Demandes de rendez-vous</h2>
-  <div class="message" id="listeDemandes">
-    Chargement des demandes...
-  </div>
-</section>
+      <article class="carte">
+        <h2>Disponibilités</h2>
+        <div class="valeur" id="nombreDisponibilites">—</div>
+      </article>
+
+    </section>
+
+    <!-- Gestion des disponibilités -->
+
+    <section class="section-actions">
+
+      <h2>Gérer mes disponibilités</h2>
+
+      <div class="carte">
+
+        <h2>Ajouter une disponibilité</h2>
+
+        <form id="formulaireDisponibilite" class="formulaire-disponibilite">
+
+          <div class="champ">
+            <label for="debutDisponibilite">Date et heure de début</label>
+            <input
+              type="datetime-local"
+              id="debutDisponibilite"
+              required
+            >
+          </div>
+
+          <div class="champ">
+            <label for="finDisponibilite">Date et heure de fin</label>
+            <input
+              type="datetime-local"
+              id="finDisponibilite"
+              required
+            >
+          </div>
+
+          <button type="submit" class="bouton" id="boutonAjouter">
+            Ajouter cette disponibilité
+          </button>
+
+        </form>
+
+        <div id="messageDisponibilite" class="message-retour"></div>
+
+      </div>
+
+    </section>
+
+    <section class="section-actions">
+
+      <h2>Mes disponibilités futures</h2>
+
+      <div id="listeDisponibilites" class="message">
+        Chargement des disponibilités...
+      </div>
+
+    </section>
+
+    <!-- Demandes de rendez-vous -->
+
+    <section class="section-actions">
+
+      <h2>Demandes de rendez-vous</h2>
+
+      <div class="message" id="listeDemandes">
+        Chargement des demandes...
+      </div>
+
+    </section>
 
   </main>
 
-  
 <script>
 const contenu = document.getElementById("contenu");
+
 const accessToken = sessionStorage.getItem("pastorAccessToken");
 
 const adresseAPI = "https://pastorconnect-aeql.onrender.com";
+
+const formulaireDisponibilite = document.getElementById(
+  "formulaireDisponibilite"
+);
+
+const listeDisponibilites = document.getElementById(
+  "listeDisponibilites"
+);
+
+const messageDisponibilite = document.getElementById(
+  "messageDisponibilite"
+);
+
+const debutDisponibilite = document.getElementById(
+  "debutDisponibilite"
+);
+
+const finDisponibilite = document.getElementById(
+  "finDisponibilite"
+);
+
+// Préparer les champs de date avec la date actuelle.
+
+function dateLocalePourChamp(date) {
+  const decalage = date.getTimezoneOffset() * 60000;
+
+  return new Date(date.getTime() - decalage)
+    .toISOString()
+    .slice(0, 16);
+}
+
+function initialiserDates() {
+  const maintenant = new Date();
+
+  const minimum = dateLocalePourChamp(maintenant);
+
+  debutDisponibilite.min = minimum;
+  finDisponibilite.min = minimum;
+}
+
+debutDisponibilite.addEventListener("change", () => {
+  finDisponibilite.min = debutDisponibilite.value;
+});
+
+// Afficher les messages.
+
+function afficherMessage(element, texte, succes = true) {
+  element.textContent = texte;
+
+  element.className = succes
+    ? "message-retour message-succes"
+    : "message-retour message-erreur";
+}
+
+// Requête API avec le jeton du pasteur.
+
+async function requeteAPI(url, options = {}) {
+  const reponse = await fetch(url, {
+    ...options,
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      ...(options.headers || {})
+    }
+  });
+
+  const resultat = await reponse.json().catch(() => ({}));
+
+  if (!reponse.ok) {
+    throw new Error(
+      resultat.message || "Une erreur est survenue."
+    );
+  }
+
+  return resultat;
+}
+
+// Vérifier la connexion du pasteur.
 
 async function verifierAcces() {
   if (!accessToken) {
@@ -254,22 +511,12 @@ async function verifierAcces() {
   }
 
   try {
-    const reponse = await fetch(
-      `${adresseAPI}/api/pasteur/profil`,
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`
-        }
-      }
-    );
+    await requeteAPI(`${adresseAPI}/api/pasteur/profil`);
 
-    const resultat = await reponse.json();
-
-    if (!reponse.ok) {
-      throw new Error("Session invalide.");
-    }
-
-    await chargerDemandes();
+    await Promise.all([
+      chargerDemandes(),
+      chargerDisponibilites()
+    ]);
 
   } catch (error) {
     sessionStorage.removeItem("pastorAccessToken");
@@ -284,38 +531,32 @@ async function verifierAcces() {
   }
 }
 
+// Charger les demandes de rendez-vous.
+
 async function chargerDemandes() {
   const listeDemandes = document.getElementById("listeDemandes");
+
   const nombreDemandes = document.getElementById("nombreDemandes");
+
   const nombreRendezVous = document.getElementById("nombreRendezVous");
 
   try {
-    const reponse = await fetch(
-      `${adresseAPI}/api/pasteur/rendezvous`,
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`
-        }
-      }
+    const demandes = await requeteAPI(
+      `${adresseAPI}/api/pasteur/rendezvous`
     );
-
-    const demandes = await reponse.json();
-
-    if (!reponse.ok) {
-      throw new Error(
-        demandes.message || "Impossible de charger les demandes."
-      );
-    }
 
     nombreDemandes.textContent = demandes.length;
 
     const aujourdHui = new Date();
+
     aujourdHui.setHours(0, 0, 0, 0);
 
     const demandesAVenir = demandes.filter((demande) => {
       if (!demande.date_rendezvous) return false;
 
-      const date = new Date(demande.date_rendezvous + "T00:00:00");
+      const date = new Date(
+        demande.date_rendezvous + "T00:00:00"
+      );
 
       return !isNaN(date.getTime()) && date >= aujourdHui;
     });
@@ -332,36 +573,452 @@ async function chargerDemandes() {
 
     demandes.forEach((demande) => {
       const carte = document.createElement("article");
+
       carte.className = "carte";
 
       const titre = document.createElement("h2");
-      titre.textContent = demande.nom_fidele || "Nom non renseigné";
+
+      titre.textContent =
+        demande.nom_fidele || "Nom non renseigné";
 
       const whatsapp = document.createElement("p");
+
       whatsapp.textContent =
         "WhatsApp : " + (demande.whatsapp || "Non renseigné");
 
       const dateDemande = document.createElement("p");
-      dateDemande.textContent = "Demande reçue : " +
+
+      dateDemande.textContent =
+        "Demande reçue : " +
         (demande.created_at
           ? new Date(demande.created_at).toLocaleString("fr-FR")
           : "Date non renseignée");
 
       const dateRendezVous = document.createElement("p");
-      dateRendezVous.textContent = "Date du rendez-vous : " +
+
+      dateRendezVous.textContent =
+        "Date du rendez-vous : " +
         (demande.date_rendezvous
-          ? new Date(demande.date_rendezvous + "T00:00:00").toLocaleDateString("fr-FR")
+          ? new Date(
+              demande.date_rendezvous + "T00:00:00"
+            ).toLocaleDateString("fr-FR")
           : "Pas encore définie");
 
-      carte.append(titre, whatsapp, dateDemande, dateRendezVous);
+      carte.append(
+        titre,
+        whatsapp,
+        dateDemande,
+        dateRendezVous
+      );
+
       listeDemandes.appendChild(carte);
     });
 
   } catch (error) {
     listeDemandes.textContent =
-      error.message || "Une erreur est survenue lors du chargement.";
+      error.message || "Impossible de charger les demandes.";
   }
 }
+
+// Charger les disponibilités futures.
+
+async function chargerDisponibilites() {
+  try {
+    const disponibilites = await requeteAPI(
+      `${adresseAPI}/api/pasteur/disponibilites`
+    );
+
+    const nombreDisponibilites = document.getElementById(
+      "nombreDisponibilites"
+    );
+
+    nombreDisponibilites.textContent = disponibilites.length;
+
+    listeDisponibilites.textContent = "";
+
+    if (disponibilites.length === 0) {
+      listeDisponibilites.textContent =
+        "Aucune disponibilité future enregistrée.";
+      return;
+    }
+
+    disponibilites.forEach((disponibilite) => {
+      afficherCarteDisponibilite(disponibilite);
+    });
+
+  } catch (error) {
+    listeDisponibilites.textContent =
+      error.message || "Impossible de charger les disponibilités.";
+  }
+}
+
+// Créer une carte de disponibilité.
+
+function afficherCarteDisponibilite(disponibilite) {
+  const carte = document.createElement("article");
+
+  carte.className = "carte carte-disponibilite";
+
+  carte.dataset.id = disponibilite.id;
+
+  const titre = document.createElement("h3");
+
+  titre.textContent = "Disponibilité";
+
+  const debut = document.createElement("p");
+
+  debut.textContent =
+    "Début : " +
+    new Date(disponibilite.debut).toLocaleString("fr-FR");
+
+  const fin = document.createElement("p");
+
+  fin.textContent =
+    "Fin : " +
+    new Date(disponibilite.fin).toLocaleString("fr-FR");
+
+  const actions = document.createElement("div");
+
+  actions.className = "actions-carte";
+
+  const boutonModifier = document.createElement("button");
+
+  boutonModifier.type = "button";
+
+  boutonModifier.className = "bouton bouton-secondaire";
+
+  boutonModifier.textContent = "Modifier";
+
+  boutonModifier.dataset.action = "modifier";
+
+  const boutonSupprimer = document.createElement("button");
+
+  boutonSupprimer.type = "button";
+
+  boutonSupprimer.className = "bouton bouton-supprimer";
+
+  boutonSupprimer.textContent = "Supprimer";
+
+  boutonSupprimer.dataset.action = "supprimer";
+
+  actions.append(boutonModifier, boutonSupprimer);
+
+  carte.append(titre, debut, fin, actions);
+
+  listeDisponibilites.appendChild(carte);
+}
+
+// Ajouter une disponibilité.
+
+formulaireDisponibilite.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const debut = new Date(debutDisponibilite.value);
+
+  const fin = new Date(finDisponibilite.value);
+
+  if (
+    !debutDisponibilite.value ||
+    !finDisponibilite.value ||
+    isNaN(debut.getTime()) ||
+    isNaN(fin.getTime()) ||
+    debut <= new Date() ||
+    debut >= fin
+  ) {
+    afficherMessage(
+      messageDisponibilite,
+      "Vérifiez les dates et les heures saisies.",
+      false
+    );
+
+    return;
+  }
+
+  const bouton = document.getElementById("boutonAjouter");
+
+  bouton.disabled = true;
+
+  bouton.textContent = "Enregistrement...";
+
+  try {
+    await requeteAPI(
+      `${adresseAPI}/api/pasteur/disponibilites`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          debut: debut.toISOString(),
+          fin: fin.toISOString()
+        })
+      }
+    );
+
+    formulaireDisponibilite.reset();
+
+    initialiserDates();
+
+    finDisponibilite.min = debutDisponibilite.min;
+
+    afficherMessage(
+      messageDisponibilite,
+      "Disponibilité ajoutée avec succès."
+    );
+
+    await chargerDisponibilites();
+
+  } catch (error) {
+    afficherMessage(
+      messageDisponibilite,
+      error.message || "Impossible d'ajouter cette disponibilité.",
+      false
+    );
+
+  } finally {
+    bouton.disabled = false;
+
+    bouton.textContent = "Ajouter cette disponibilité";
+  }
+});
+
+// Convertir une date en valeur datetime-local.
+
+function datePourModification(date) {
+  return dateLocalePourChamp(new Date(date));
+}
+
+// Gérer les boutons Modifier et Supprimer.
+
+listeDisponibilites.addEventListener("click", async (event) => {
+  const bouton = event.target.closest("button");
+
+  if (!bouton) return;
+
+  const carte = bouton.closest(".carte-disponibilite");
+
+  if (!carte) return;
+
+  const id = carte.dataset.id;
+
+  const action = bouton.dataset.action;
+
+  // Modifier une disponibilité.
+
+  if (action === "modifier") {
+    const formulaireExistant = carte.querySelector(
+      ".formulaire-modification"
+    );
+
+    if (formulaireExistant) return;
+
+    const disponibilites = await requeteAPI(
+      `${adresseAPI}/api/pasteur/disponibilites`
+    ).catch(() => []);
+
+    const disponibilite = disponibilites.find(
+      (item) => String(item.id) === String(id)
+    );
+
+    if (!disponibilite) {
+      afficherMessage(
+        messageDisponibilite,
+        "Impossible de retrouver cette disponibilité.",
+        false
+      );
+      return;
+    }
+
+    const formulaire = document.createElement("form");
+
+    formulaire.className = "formulaire-modification";
+
+    const champDebut = document.createElement("input");
+
+    champDebut.type = "datetime-local";
+
+    champDebut.required = true;
+
+    champDebut.value = datePourModification(
+      disponibilite.debut
+    );
+
+    const champFin = document.createElement("input");
+
+    champFin.type = "datetime-local";
+
+    champFin.required = true;
+
+    champFin.value = datePourModification(
+      disponibilite.fin
+    );
+
+    const labelDebut = document.createElement("label");
+
+    labelDebut.textContent = "Nouvelle date et heure de début";
+
+    const labelFin = document.createElement("label");
+
+    labelFin.textContent = "Nouvelle date et heure de fin";
+
+    const blocDebut = document.createElement("div");
+
+    blocDebut.className = "champ";
+
+    blocDebut.append(labelDebut, champDebut);
+
+    const blocFin = document.createElement("div");
+
+    blocFin.className = "champ";
+
+    blocFin.append(labelFin, champFin);
+
+    const actions = document.createElement("div");
+
+    actions.className = "actions-carte";
+
+    const boutonEnregistrer = document.createElement("button");
+
+    boutonEnregistrer.type = "submit";
+
+    boutonEnregistrer.className = "bouton";
+
+    boutonEnregistrer.textContent = "Enregistrer";
+
+    const boutonAnnuler = document.createElement("button");
+
+    boutonAnnuler.type = "button";
+
+    boutonAnnuler.className = "bouton bouton-secondaire";
+
+    boutonAnnuler.textContent = "Annuler";
+
+    boutonAnnuler.addEventListener("click", () => {
+      formulaire.remove();
+    });
+
+    actions.append(boutonEnregistrer, boutonAnnuler);
+
+    formulaire.append(blocDebut, blocFin, actions);
+
+    carte.appendChild(formulaire);
+
+    champDebut.addEventListener("change", () => {
+      champFin.min = champDebut.value;
+    });
+
+    champFin.min = champDebut.value;
+
+    formulaire.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nouveauDebut = new Date(champDebut.value);
+
+      const nouvelleFin = new Date(champFin.value);
+
+      if (
+        !champDebut.value ||
+        !champFin.value ||
+        isNaN(nouveauDebut.getTime()) ||
+        isNaN(nouvelleFin.getTime()) ||
+        nouveauDebut <= new Date() ||
+        nouveauDebut >= nouvelleFin
+      ) {
+        afficherMessage(
+          messageDisponibilite,
+          "Les nouvelles dates sont invalides.",
+          false
+        );
+        return;
+      }
+
+      boutonEnregistrer.disabled = true;
+
+      boutonEnregistrer.textContent = "Enregistrement...";
+
+      try {
+        await requeteAPI(
+          `${adresseAPI}/api/pasteur/disponibilites/${encodeURIComponent(id)}`,
+          {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              debut: nouveauDebut.toISOString(),
+              fin: nouvelleFin.toISOString()
+            })
+          }
+        );
+
+        afficherMessage(
+          messageDisponibilite,
+          "Disponibilité modifiée avec succès."
+        );
+
+        await chargerDisponibilites();
+
+      } catch (error) {
+        afficherMessage(
+          messageDisponibilite,
+          error.message || "Impossible de modifier cette disponibilité.",
+          false
+        );
+
+        boutonEnregistrer.disabled = false;
+
+        boutonEnregistrer.textContent = "Enregistrer";
+      }
+    });
+
+    return;
+  }
+
+  // Supprimer une disponibilité.
+
+  if (action === "supprimer") {
+    const confirmation = window.confirm(
+      "Voulez-vous vraiment supprimer cette disponibilité ?"
+    );
+
+    if (!confirmation) return;
+
+    bouton.disabled = true;
+
+    bouton.textContent = "Suppression...";
+
+    try {
+      await requeteAPI(
+        `${adresseAPI}/api/pasteur/disponibilites/${encodeURIComponent(id)}`,
+        {
+          method: "DELETE"
+        }
+      );
+
+      afficherMessage(
+        messageDisponibilite,
+        "Disponibilité supprimée avec succès."
+      );
+
+      await chargerDisponibilites();
+
+    } catch (error) {
+      afficherMessage(
+        messageDisponibilite,
+        error.message || "Impossible de supprimer cette disponibilité.",
+        false
+      );
+
+      bouton.disabled = false;
+
+      bouton.textContent = "Supprimer";
+    }
+  }
+});
+
+// Démarrer le tableau de bord.
+
+initialiserDates();
 
 verifierAcces();
 </script>

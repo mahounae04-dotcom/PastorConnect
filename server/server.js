@@ -227,7 +227,245 @@ app.post("/api/rendezvous", async (req, res) => {
     });
   }
 });
+// Récupérer les disponibilités futures du pasteur
+app.get("/api/pasteur/disponibilites", protegerEspacePasteur, async (req, res) => {
+  try {
+    const supabasePasteur = createClient(
+      process.env.SUPABASE_URL,
+      process.env.SUPABASE_ANON_KEY,
+      {
+        global: {
+          headers: {
+            Authorization: req.headers.authorization
+          }
+        }
+      }
+    );
 
+    const { data, error } = await supabasePasteur
+      .from("disponibilites")
+      .select("id, debut, fin, disponible")
+      .eq("disponible", true)
+      .gte("debut", new Date().toISOString())
+      .order("debut", { ascending: true });
+
+    if (error) {
+      console.error("Erreur récupération disponibilités :", error.message);
+
+      return res.status(500).json({
+        message: "Impossible de récupérer les disponibilités."
+      });
+    }
+
+    return res.status(200).json(data);
+
+  } catch (error) {
+    console.error("Erreur serveur :", error.message);
+
+    return res.status(500).json({
+      message: "Une erreur interne est survenue."
+    });
+  }
+});
+// Ajouter une disponibilité du pasteur
+app.post(
+  "/api/pasteur/disponibilites",
+  protegerEspacePasteur,
+  async (req, res) => {
+    try {
+      const { debut, fin } = req.body;
+
+      // Vérifier les dates
+      const dateDebut = new Date(debut);
+      const dateFin = new Date(fin);
+
+      if (
+        !debut ||
+        !fin ||
+        Number.isNaN(dateDebut.getTime()) ||
+        Number.isNaN(dateFin.getTime()) ||
+        dateDebut >= dateFin
+      ) {
+        return res.status(400).json({
+          message: "Les dates de disponibilité sont invalides."
+        });
+      }
+
+      // Créer un client Supabase utilisant le jeton du pasteur
+      const supabasePasteur = createClient(
+        process.env.SUPABASE_URL,
+        process.env.SUPABASE_ANON_KEY,
+        {
+          global: {
+            headers: {
+              Authorization: req.headers.authorization
+            }
+          }
+        }
+      );
+
+      // Enregistrer la disponibilité
+      const { data, error } = await supabasePasteur
+        .from("disponibilites")
+        .insert({
+          debut: dateDebut.toISOString(),
+          fin: dateFin.toISOString(),
+          disponible: true
+        })
+        .select()
+        .single();
+
+      if (error) {
+        console.error("Erreur Supabase lors de l'ajout de la disponibilité.");
+
+        return res.status(500).json({
+          message: "Impossible d'enregistrer cette disponibilité."
+        });
+      }
+
+      res.status(201).json({
+        message: "Disponibilité ajoutée avec succès.",
+        disponibilite: data
+      });
+
+    } catch (error) {
+      console.error("Erreur serveur lors de l'ajout de la disponibilité.");
+
+      res.status(500).json({
+        message: "Une erreur interne est survenue."
+      });
+    }
+  }
+);
+// Modifier une disponibilité du pasteur
+app.put(
+  "/api/pasteur/disponibilites/:id",
+  protegerEspacePasteur,
+  async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const { debut, fin } = req.body;
+
+      const dateDebut = new Date(debut);
+      const dateFin = new Date(fin);
+
+      if (
+        !Number.isSafeInteger(id) ||
+        id <= 0 ||
+        !debut ||
+        !fin ||
+        Number.isNaN(dateDebut.getTime()) ||
+        Number.isNaN(dateFin.getTime()) ||
+        dateDebut >= dateFin
+      ) {
+        return res.status(400).json({
+          message: "Les informations de modification sont invalides."
+        });
+      }
+
+      // Créer un client Supabase utilisant le jeton du pasteur
+      const supabasePasteur = createClient(
+        process.env.SUPABASE_URL,
+        process.env.SUPABASE_ANON_KEY,
+        {
+          global: {
+            headers: {
+              Authorization: req.headers.authorization
+            }
+          }
+        }
+      );
+
+      // Modifier uniquement les dates
+      const { data, error } = await supabasePasteur
+        .from("disponibilites")
+        .update({
+          debut: dateDebut.toISOString(),
+          fin: dateFin.toISOString()
+        })
+        .eq("id", id)
+        .select()
+        .single();
+
+      if (error) {
+        console.error("Erreur Supabase lors de la modification.");
+
+        return res.status(500).json({
+          message: "Impossible de modifier cette disponibilité."
+        });
+      }
+
+      res.status(200).json({
+        message: "Disponibilité modifiée avec succès.",
+        disponibilite: data
+      });
+
+    } catch (error) {
+      console.error("Erreur serveur lors de la modification.");
+
+      res.status(500).json({
+        message: "Une erreur interne est survenue."
+      });
+    }
+  }
+);
+// Supprimer une disponibilité du pasteur
+app.delete(
+  "/api/pasteur/disponibilites/:id",
+  protegerEspacePasteur,
+  async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+
+      if (!Number.isSafeInteger(id) || id <= 0) {
+        return res.status(400).json({
+          message: "Identifiant de disponibilité invalide."
+        });
+      }
+
+      // Créer un client Supabase utilisant le jeton du pasteur
+      const supabasePasteur = createClient(
+        process.env.SUPABASE_URL,
+        process.env.SUPABASE_ANON_KEY,
+        {
+          global: {
+            headers: {
+              Authorization: req.headers.authorization
+            }
+          }
+        }
+      );
+
+      // Supprimer la disponibilité
+      const { data, error } = await supabasePasteur
+        .from("disponibilites")
+        .delete()
+        .eq("id", id)
+        .select()
+        .single();
+
+      if (error) {
+        console.error("Erreur Supabase lors de la suppression.");
+
+        return res.status(500).json({
+          message: "Impossible de supprimer cette disponibilité."
+        });
+      }
+
+      res.status(200).json({
+        message: "Disponibilité supprimée avec succès.",
+        disponibilite: data
+      });
+
+    } catch (error) {
+      console.error("Erreur serveur lors de la suppression.");
+
+      res.status(500).json({
+        message: "Une erreur interne est survenue."
+      });
+    }
+  }
+);
 // Démarrer le serveur
 app.listen(PORT, () => {
   console.log(`Serveur PastorConnect démarré sur le port ${PORT}`);
