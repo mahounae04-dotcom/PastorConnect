@@ -316,12 +316,15 @@ app.post(
         .single();
 
       if (error) {
-        console.error("Erreur Supabase lors de l'ajout de la disponibilité.");
+  console.error(
+    "Erreur Supabase lors de l'ajout de la disponibilité :",
+    error.message
+  );
 
-        return res.status(500).json({
-          message: "Impossible d'enregistrer cette disponibilité."
-        });
-      }
+  return res.status(500).json({
+    message: error.message
+  });
+}
 
       res.status(201).json({
         message: "Disponibilité ajoutée avec succès.",
