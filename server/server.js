@@ -318,7 +318,12 @@ app.post(
         })
         .select()
         .single();
-
+console.error("Erreur Supabase détaillée :", {
+  message: error.message,
+  code: error.code,
+  details: error.details,
+  hint: error.hint
+});
       if (error) {
   console.error(
     "Erreur Supabase lors de l'ajout de la disponibilité :",
