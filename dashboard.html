@@ -210,9 +210,11 @@
       font-size: 18px;
     }
 
-    .carte-disponibilite p {
+    .carte-disponibilite p,
+    .carte-demande p {
       margin: 7px 0;
       line-height: 1.5;
+      overflow-wrap: anywhere;
     }
 
     .formulaire-modification {
@@ -221,6 +223,18 @@
       margin-top: 15px;
       padding-top: 15px;
       border-top: 1px solid var(--bordure);
+    }
+
+    .formulaire-acceptation {
+      display: none;
+      gap: 14px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--bordure);
+    }
+
+    .formulaire-acceptation.visible {
+      display: grid;
     }
 
     .message-retour {
@@ -239,6 +253,30 @@
 
     .message-erreur {
       display: block;
+      background: #FCEAEA;
+      color: #9B2525;
+    }
+
+    .statut {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .statut-attente {
+      background: #FFF3D7;
+      color: #805A0A;
+    }
+
+    .statut-accepte {
+      background: #E7F5EB;
+      color: #24643A;
+    }
+
+    .statut-refuse {
       background: #FCEAEA;
       color: #9B2525;
     }
@@ -368,20 +406,12 @@
 
           <div class="champ">
             <label for="debutDisponibilite">Date et heure de début</label>
-            <input
-              type="datetime-local"
-              id="debutDisponibilite"
-              required
-            >
+            <input type="datetime-local" id="debutDisponibilite" required>
           </div>
 
           <div class="champ">
             <label for="finDisponibilite">Date et heure de fin</label>
-            <input
-              type="datetime-local"
-              id="finDisponibilite"
-              required
-            >
+            <input type="datetime-local" id="finDisponibilite" required>
           </div>
 
           <button type="submit" class="bouton" id="boutonAjouter">
@@ -425,7 +455,7 @@ const contenu = document.getElementById("contenu");
 
 const accessToken = sessionStorage.getItem("pastorAccessToken");
 
-const adresseAPI = "https://pastorconnect-aeql.onrender.com";
+const adresseAPI = "http://localhost:3000";
 
 const formulaireDisponibilite = document.getElementById(
   "formulaireDisponibilite"
@@ -447,7 +477,7 @@ const finDisponibilite = document.getElementById(
   "finDisponibilite"
 );
 
-// Préparer les champs de date avec la date actuelle.
+// Préparer les dates.
 
 function dateLocalePourChamp(date) {
   const decalage = date.getTimezoneOffset() * 60000;
@@ -458,9 +488,7 @@ function dateLocalePourChamp(date) {
 }
 
 function initialiserDates() {
-  const maintenant = new Date();
-
-  const minimum = dateLocalePourChamp(maintenant);
+  const minimum = dateLocalePourChamp(new Date());
 
   debutDisponibilite.min = minimum;
   finDisponibilite.min = minimum;
@@ -502,7 +530,7 @@ async function requeteAPI(url, options = {}) {
   return resultat;
 }
 
-// Vérifier la connexion du pasteur.
+// Vérifier la connexion.
 
 async function verifierAcces() {
   if (!accessToken) {
@@ -531,11 +559,35 @@ async function verifierAcces() {
   }
 }
 
+// Afficher le statut d'une demande.
+
+function afficherStatut(statut) {
+  const element = document.createElement("span");
+
+  element.className = "statut";
+
+  if (statut === "en_attente") {
+    element.textContent = "En attente";
+    element.classList.add("statut-attente");
+
+  } else if (statut === "accepte") {
+    element.textContent = "Accepté";
+    element.classList.add("statut-accepte");
+
+  } else if (statut === "refuse") {
+    element.textContent = "Refusé";
+    element.classList.add("statut-refuse");
+
+  } else {
+    element.textContent = statut || "Non renseigné";
+  }
+
+  return element;
+}
+
 // Charger les demandes de rendez-vous.
 
 async function chargerDemandes() {
-  const listeDemandes = document.getElementById("listeDemandes");
-
   const nombreDemandes = document.getElementById("nombreDemandes");
 
   const nombreRendezVous = document.getElementById("nombreRendezVous");
@@ -547,18 +599,19 @@ async function chargerDemandes() {
 
     nombreDemandes.textContent = demandes.length;
 
-    const aujourdHui = new Date();
-
-    aujourdHui.setHours(0, 0, 0, 0);
+    const maintenant = new Date();
 
     const demandesAVenir = demandes.filter((demande) => {
-      if (!demande.date_rendezvous) return false;
+      if (
+        demande.statut !== "accepte" ||
+        !demande.date_rendezvous
+      ) {
+        return false;
+      }
 
-      const date = new Date(
-        demande.date_rendezvous + "T00:00:00"
-      );
+      const date = new Date(demande.date_rendezvous);
 
-      return !isNaN(date.getTime()) && date >= aujourdHui;
+      return !isNaN(date.getTime()) && date >= maintenant;
     });
 
     nombreRendezVous.textContent = demandesAVenir.length;
@@ -574,7 +627,7 @@ async function chargerDemandes() {
     demandes.forEach((demande) => {
       const carte = document.createElement("article");
 
-      carte.className = "carte";
+      carte.className = "carte carte-demande";
 
       const titre = document.createElement("h2");
 
@@ -594,22 +647,213 @@ async function chargerDemandes() {
           ? new Date(demande.created_at).toLocaleString("fr-FR")
           : "Date non renseignée");
 
-      const dateRendezVous = document.createElement("p");
-
-      dateRendezVous.textContent =
-        "Date du rendez-vous : " +
-        (demande.date_rendezvous
-          ? new Date(
-              demande.date_rendezvous + "T00:00:00"
-            ).toLocaleDateString("fr-FR")
-          : "Pas encore définie");
+      const statut = afficherStatut(demande.statut);
 
       carte.append(
         titre,
         whatsapp,
         dateDemande,
-        dateRendezVous
+        statut
       );
+
+      // Demande en attente : boutons Accepter et Refuser.
+
+      if (demande.statut === "en_attente") {
+
+        const actions = document.createElement("div");
+
+        actions.className = "actions-carte";
+
+        const boutonAccepter = document.createElement("button");
+
+        boutonAccepter.type = "button";
+        boutonAccepter.className = "bouton";
+        boutonAccepter.textContent = "Accepter";
+
+        const boutonRefuser = document.createElement("button");
+
+        boutonRefuser.type = "button";
+        boutonRefuser.className = "bouton bouton-supprimer";
+        boutonRefuser.textContent = "Refuser";
+
+        actions.append(boutonAccepter, boutonRefuser);
+
+        // Formulaire de choix du créneau.
+
+        const formulaire = document.createElement("form");
+
+        formulaire.className = "formulaire-acceptation";
+
+        const blocDebut = document.createElement("div");
+
+        blocDebut.className = "champ";
+
+        const labelDebut = document.createElement("label");
+
+        labelDebut.textContent = "Début du rendez-vous";
+
+        const champDebut = document.createElement("input");
+
+        champDebut.type = "datetime-local";
+        champDebut.required = true;
+        champDebut.min = dateLocalePourChamp(new Date());
+
+        blocDebut.append(labelDebut, champDebut);
+
+        const blocFin = document.createElement("div");
+
+        blocFin.className = "champ";
+
+        const labelFin = document.createElement("label");
+
+        labelFin.textContent = "Fin du rendez-vous";
+
+        const champFin = document.createElement("input");
+
+        champFin.type = "datetime-local";
+        champFin.required = true;
+
+        blocFin.append(labelFin, champFin);
+
+        champDebut.addEventListener("change", () => {
+          champFin.min = champDebut.value;
+        });
+
+        const boutonConfirmer = document.createElement("button");
+
+        boutonConfirmer.type = "submit";
+        boutonConfirmer.className = "bouton";
+        boutonConfirmer.textContent = "Confirmer le rendez-vous";
+
+        formulaire.append(
+          blocDebut,
+          blocFin,
+          boutonConfirmer
+        );
+
+        boutonAccepter.addEventListener("click", () => {
+          formulaire.classList.toggle("visible");
+        });
+
+        // Refuser une demande.
+
+        boutonRefuser.addEventListener("click", async () => {
+          const confirmation = window.confirm(
+            "Voulez-vous vraiment refuser cette demande ?"
+          );
+
+          if (!confirmation) return;
+
+          boutonRefuser.disabled = true;
+          boutonRefuser.textContent = "Refus en cours...";
+
+          try {
+            await requeteAPI(
+              `${adresseAPI}/api/pasteur/rendezvous/${encodeURIComponent(demande.id)}/refuser`,
+              {
+                method: "PUT"
+              }
+            );
+
+            await chargerDemandes();
+
+          } catch (error) {
+            alert(
+              error.message || "Impossible de refuser cette demande."
+            );
+
+            boutonRefuser.disabled = false;
+            boutonRefuser.textContent = "Refuser";
+          }
+        });
+
+        // Accepter une demande.
+
+        formulaire.addEventListener("submit", async (event) => {
+          event.preventDefault();
+
+          const debut = new Date(champDebut.value);
+
+          const fin = new Date(champFin.value);
+
+          if (
+            !champDebut.value ||
+            !champFin.value ||
+            isNaN(debut.getTime()) ||
+            isNaN(fin.getTime()) ||
+            debut <= new Date() ||
+            debut >= fin
+          ) {
+           alert(
+  "Vérifiez les dates et les heures choisies."
+);
+            return;
+          }
+
+          boutonConfirmer.disabled = true;
+
+          boutonConfirmer.textContent = "Confirmation en cours...";
+
+          try {
+            await requeteAPI(
+              `${adresseAPI}/api/pasteur/rendezvous/${encodeURIComponent(demande.id)}/accepter`,
+              {
+                method: "PUT",
+                headers: {
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                  debut: debut.toISOString(),
+                  fin: fin.toISOString()
+                })
+              }
+            );
+
+            await chargerDemandes();
+
+          } catch (error) {
+            alert(
+              error.message || "Impossible d'accepter cette demande."
+            );
+
+            boutonConfirmer.disabled = false;
+
+            boutonConfirmer.textContent =
+              "Confirmer le rendez-vous";
+          }
+        });
+
+        carte.append(actions, formulaire);
+
+      } else if (demande.statut === "accepte") {
+
+        const dateRendezVous = document.createElement("p");
+
+        dateRendezVous.textContent =
+          "Début du rendez-vous : " +
+          (demande.date_rendezvous
+            ? new Date(demande.date_rendezvous).toLocaleString("fr-FR")
+            : "Non défini");
+
+        const dateFin = document.createElement("p");
+
+        dateFin.textContent =
+          "Fin du rendez-vous : " +
+          (demande.date_fin_rendezvous
+            ? new Date(demande.date_fin_rendezvous).toLocaleString("fr-FR")
+            : "Non définie");
+
+        carte.append(dateRendezVous, dateFin);
+
+      } else if (demande.statut === "refuse") {
+
+        const information = document.createElement("p");
+
+        information.textContent =
+          "Cette demande a été refusée.";
+
+        carte.appendChild(information);
+      }
 
       listeDemandes.appendChild(carte);
     });
@@ -684,21 +928,15 @@ function afficherCarteDisponibilite(disponibilite) {
   const boutonModifier = document.createElement("button");
 
   boutonModifier.type = "button";
-
   boutonModifier.className = "bouton bouton-secondaire";
-
   boutonModifier.textContent = "Modifier";
-
   boutonModifier.dataset.action = "modifier";
 
   const boutonSupprimer = document.createElement("button");
 
   boutonSupprimer.type = "button";
-
   boutonSupprimer.className = "bouton bouton-supprimer";
-
   boutonSupprimer.textContent = "Supprimer";
-
   boutonSupprimer.dataset.action = "supprimer";
 
   actions.append(boutonModifier, boutonSupprimer);
@@ -737,7 +975,6 @@ formulaireDisponibilite.addEventListener("submit", async (event) => {
   const bouton = document.getElementById("boutonAjouter");
 
   bouton.disabled = true;
-
   bouton.textContent = "Enregistrement...";
 
   try {
@@ -777,12 +1014,11 @@ formulaireDisponibilite.addEventListener("submit", async (event) => {
 
   } finally {
     bouton.disabled = false;
-
     bouton.textContent = "Ajouter cette disponibilité";
   }
 });
 
-// Convertir une date en valeur datetime-local.
+// Convertir une date pour le champ datetime-local.
 
 function datePourModification(date) {
   return dateLocalePourChamp(new Date(date));
@@ -836,22 +1072,14 @@ listeDisponibilites.addEventListener("click", async (event) => {
     const champDebut = document.createElement("input");
 
     champDebut.type = "datetime-local";
-
     champDebut.required = true;
-
-    champDebut.value = datePourModification(
-      disponibilite.debut
-    );
+    champDebut.value = datePourModification(disponibilite.debut);
 
     const champFin = document.createElement("input");
 
     champFin.type = "datetime-local";
-
     champFin.required = true;
-
-    champFin.value = datePourModification(
-      disponibilite.fin
-    );
+    champFin.value = datePourModification(disponibilite.fin);
 
     const labelDebut = document.createElement("label");
 
@@ -864,13 +1092,11 @@ listeDisponibilites.addEventListener("click", async (event) => {
     const blocDebut = document.createElement("div");
 
     blocDebut.className = "champ";
-
     blocDebut.append(labelDebut, champDebut);
 
     const blocFin = document.createElement("div");
 
     blocFin.className = "champ";
-
     blocFin.append(labelFin, champFin);
 
     const actions = document.createElement("div");
@@ -880,17 +1106,13 @@ listeDisponibilites.addEventListener("click", async (event) => {
     const boutonEnregistrer = document.createElement("button");
 
     boutonEnregistrer.type = "submit";
-
     boutonEnregistrer.className = "bouton";
-
     boutonEnregistrer.textContent = "Enregistrer";
 
     const boutonAnnuler = document.createElement("button");
 
     boutonAnnuler.type = "button";
-
     boutonAnnuler.className = "bouton bouton-secondaire";
-
     boutonAnnuler.textContent = "Annuler";
 
     boutonAnnuler.addEventListener("click", () => {
@@ -933,7 +1155,6 @@ listeDisponibilites.addEventListener("click", async (event) => {
       }
 
       boutonEnregistrer.disabled = true;
-
       boutonEnregistrer.textContent = "Enregistrement...";
 
       try {
@@ -966,7 +1187,6 @@ listeDisponibilites.addEventListener("click", async (event) => {
         );
 
         boutonEnregistrer.disabled = false;
-
         boutonEnregistrer.textContent = "Enregistrer";
       }
     });
@@ -984,7 +1204,6 @@ listeDisponibilites.addEventListener("click", async (event) => {
     if (!confirmation) return;
 
     bouton.disabled = true;
-
     bouton.textContent = "Suppression...";
 
     try {
@@ -1010,7 +1229,6 @@ listeDisponibilites.addEventListener("click", async (event) => {
       );
 
       bouton.disabled = false;
-
       bouton.textContent = "Supprimer";
     }
   }
