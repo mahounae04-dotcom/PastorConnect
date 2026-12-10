@@ -433,12 +433,7 @@ app.post(
   async (req, res) => {
     try {
       const { debut, fin } = req.body || {};
-console.log("Diagnostic disponibilité :", {
-  id: req.params.id,
-  debut,
-  fin,
-  statut: req.body ? "corps reçu" : "corps absent"
-});
+
       const dateDebut = new Date(debut);
       const dateFin = new Date(fin);
 
