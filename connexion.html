@@ -181,7 +181,7 @@
     try {
       // 1. Connexion avec Supabase
       const reponse = await fetch(
-        "http://localhost:3000/api/pasteur/connexion",
+        "https://pastorconnect-aeql.onrender.com/api/pasteur/connexion",
         {
           method: "POST",
           headers: {
@@ -206,7 +206,7 @@
 
       // 3. Vérifier l'accès à l'espace pasteur
       const profilReponse = await fetch(
-        "http://localhost:3000/api/pasteur/profil",
+        "https://pastorconnect-aeql.onrender.com/api/pasteur/profil",
         {
           method: "GET",
           headers: {
