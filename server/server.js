@@ -146,6 +146,10 @@ app.get(
   protegerEspacePasteur,
   async (req, res) => {
     try {
+      console.log(
+  "Jeton transmis présent :",
+  Boolean(req.headers.authorization)
+);
       // Créer un client Supabase utilisant le jeton du pasteur
       const supabasePasteur = createClient(
         process.env.SUPABASE_URL,
