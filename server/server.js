@@ -3,7 +3,7 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
-const supabase = require("./supabase");
+const { supabase, supabaseAdmin } = require("./supabase");
 const { connecterPasteur, verifierPasteur } = require("./auth");
 const app = express();
 const { createClient } = require("@supabase/supabase-js");
@@ -151,20 +151,10 @@ app.get(
   Boolean(req.headers.authorization)
 );
       // Créer un client Supabase utilisant le jeton du pasteur
-      const supabasePasteur = createClient(
-        process.env.SUPABASE_URL,
-        process.env.SUPABASE_ANON_KEY,
-        {
-          global: {
-            headers: {
-              Authorization: req.headers.authorization
-            }
-          }
-        }
-      );
+    
 
       // Récupérer les demandes
-      const { data, error } = await supabasePasteur
+      const { data, error } = await supabaseAdmin
         .from("rendezvous")
         .select("*")
         .order("id", { ascending: false });
@@ -309,7 +299,7 @@ app.post(
       );
 
       // Enregistrer la disponibilité
-      const { data, error } = await supabasePasteur
+      const { data, error } = await supabaseAdmin
         .from("disponibilites")
         .insert({
           debut: dateDebut.toISOString(),

@@ -1,15 +1,32 @@
+
 const { createClient } = require("@supabase/supabase-js");
 
-// Récupérer les paramètres depuis le fichier .env
+// Configuration Supabase
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_ANON_KEY;
+const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-// Vérifier que les paramètres existent
-if (!supabaseUrl || !supabaseKey) {
+// Vérifier les paramètres
+if (!supabaseUrl || !supabaseKey || !supabaseServiceRoleKey) {
   throw new Error("Configuration Supabase incomplète.");
 }
 
-// Créer le client Supabase
+// Client public : authentification et opérations publiques
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-module.exports = supabase;
+// Client administrateur : opérations sécurisées côté serveur
+const supabaseAdmin = createClient(
+  supabaseUrl,
+  supabaseServiceRoleKey,
+  {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false
+    }
+  }
+);
+
+module.exports = {
+  supabase,
+  supabaseAdmin
+};
