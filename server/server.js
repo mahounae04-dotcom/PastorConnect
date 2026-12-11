@@ -48,7 +48,7 @@ async function protegerEspacePasteur(req, res, next) {
 }
 
 app.use(express.json());
-app.use(express.static(require("path").join(__dirname, "..")));
+
 app.use(cors({
   origin: "https://pastorconnect-eight.vercel.app"
 }));
