@@ -20,13 +20,9 @@
       --rayon: 20px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -36,15 +32,8 @@
       line-height: 1.6;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button,
-    input {
-      font: inherit;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
 
     .conteneur {
       width: min(1120px, calc(100% - 30px));
@@ -52,7 +41,6 @@
     }
 
     /* EN-TÊTE */
-
     .entete {
       background: var(--blanc);
       border-bottom: 1px solid var(--bordure);
@@ -89,11 +77,7 @@
       box-shadow: 0 5px 14px rgba(20, 43, 77, 0.12);
     }
 
-    .logo-symbole svg {
-      width: 29px;
-      height: 29px;
-      display: block;
-    }
+    .logo-symbole svg { width: 29px; height: 29px; display: block; }
 
     .lien-navigation {
       display: none;
@@ -102,12 +86,9 @@
       font-weight: 700;
     }
 
-    .lien-navigation:hover {
-      color: var(--bleu-nuit);
-    }
+    .lien-navigation:hover { color: var(--bleu-nuit); }
 
     /* BOUTONS */
-
     .bouton {
       min-height: 48px;
       display: inline-flex;
@@ -126,10 +107,8 @@
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .bouton:hover {
-      background: var(--fond);
-      transform: translateY(-2px);
-    }
+    .bouton:hover { background: var(--fond); transform: translateY(-2px); }
+    .bouton:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 
     .bouton-principal {
       border-color: var(--or-doux);
@@ -137,9 +116,7 @@
       color: var(--bleu-nuit);
     }
 
-    .bouton-principal:hover {
-      background: #E5B64E;
-    }
+    .bouton-principal:hover { background: #E5B64E; }
 
     .icone-fleche {
       width: 17px;
@@ -153,7 +130,6 @@
     }
 
     /* SECTION PRINCIPALE */
-
     .hero {
       position: relative;
       overflow: hidden;
@@ -213,15 +189,8 @@
       font-size: 17px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .hero-actions .bouton {
-      width: 100%;
-    }
+    .hero-actions { display: flex; flex-direction: column; gap: 12px; }
+    .hero-actions .bouton { width: 100%; }
 
     .note-securite {
       margin: 15px 0 0;
@@ -230,7 +199,6 @@
     }
 
     /* ILLUSTRATION */
-
     .illustration {
       position: relative;
       min-height: 270px;
@@ -271,10 +239,7 @@
       stroke-linejoin: round;
     }
 
-    .illustration-icone .icone-svg {
-      width: 48px;
-      height: 48px;
-    }
+    .illustration-icone .icone-svg { width: 48px; height: 48px; }
 
     .illustration-carte h2 {
       margin: 0 0 8px;
@@ -282,11 +247,7 @@
       font-size: 21px;
     }
 
-    .illustration-carte p {
-      margin: 0;
-      color: var(--texte-doux);
-      font-size: 16px;
-    }
+    .illustration-carte p { margin: 0; color: var(--texte-doux); font-size: 16px; }
 
     .pastille {
       position: absolute;
@@ -303,26 +264,12 @@
       font-weight: 700;
     }
 
-    .pastille .icone-svg {
-      width: 19px;
-      height: 19px;
-    }
-
-    .pastille-haut {
-      top: 0;
-      right: 0;
-    }
-
-    .pastille-bas {
-      bottom: 0;
-      left: 0;
-    }
+    .pastille .icone-svg { width: 19px; height: 19px; }
+    .pastille-haut { top: 0; right: 0; }
+    .pastille-bas { bottom: 0; left: 0; }
 
     /* SECTIONS */
-
-    section {
-      padding: 54px 0;
-    }
+    section { padding: 54px 0; }
 
     .titre-section {
       max-width: 650px;
@@ -330,9 +277,7 @@
       text-align: center;
     }
 
-    .titre-section .surtitre {
-      justify-content: center;
-    }
+    .titre-section .surtitre { justify-content: center; }
 
     .titre-section h2 {
       margin: 0 0 12px;
@@ -341,19 +286,10 @@
       line-height: 1.2;
     }
 
-    .titre-section p {
-      margin: 0;
-      color: var(--texte-doux);
-      font-size: 16px;
-    }
+    .titre-section p { margin: 0; color: var(--texte-doux); font-size: 16px; }
 
     /* FONCTIONNALITÉS */
-
-    .fonctionnalites {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
+    .fonctionnalites { display: grid; grid-template-columns: 1fr; gap: 18px; }
 
     .carte-fonctionnalite {
       padding: 24px;
@@ -375,40 +311,15 @@
       color: var(--or-doux);
     }
 
-    .icone-fonctionnalite .icone-svg {
-      width: 27px;
-      height: 27px;
-    }
-
-    .carte-fonctionnalite h3 {
-      margin: 0 0 9px;
-      color: var(--bleu-nuit);
-      font-size: 19px;
-    }
-
-    .carte-fonctionnalite p {
-      margin: 0;
-      color: var(--texte-doux);
-      font-size: 16px;
-    }
+    .icone-fonctionnalite .icone-svg { width: 27px; height: 27px; }
+    .carte-fonctionnalite h3 { margin: 0 0 9px; color: var(--bleu-nuit); font-size: 19px; }
+    .carte-fonctionnalite p { margin: 0; color: var(--texte-doux); font-size: 16px; }
 
     /* PARCOURS */
+    .parcours { background: var(--blanc); }
+    .etapes { display: grid; grid-template-columns: 1fr; gap: 18px; }
 
-    .parcours {
-      background: var(--blanc);
-    }
-
-    .etapes {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    .etape {
-      padding: 22px 20px;
-      border-radius: 16px;
-      background: var(--fond);
-    }
+    .etape { padding: 22px 20px; border-radius: 16px; background: var(--fond); }
 
     .numero-etape {
       width: 40px;
@@ -423,25 +334,11 @@
       font-weight: 800;
     }
 
-    .etape h3 {
-      margin: 0 0 7px;
-      color: var(--bleu-nuit);
-      font-size: 18px;
-    }
-
-    .etape p {
-      margin: 0;
-      color: var(--texte-doux);
-      font-size: 16px;
-    }
+    .etape h3 { margin: 0 0 7px; color: var(--bleu-nuit); font-size: 18px; }
+    .etape p { margin: 0; color: var(--texte-doux); font-size: 16px; }
 
     /* APPEL À L'ACTION */
-
-    .appel-action {
-      padding: 44px 0;
-      background: var(--bleu-nuit);
-      color: var(--blanc);
-    }
+    .appel-action { padding: 44px 0; background: var(--bleu-nuit); color: var(--blanc); }
 
     .appel-action-interieur {
       display: flex;
@@ -450,9 +347,7 @@
       gap: 22px;
     }
 
-    .appel-action .surtitre {
-      margin-bottom: 10px;
-    }
+    .appel-action .surtitre { margin-bottom: 10px; }
 
     .appel-action h2 {
       max-width: 650px;
@@ -462,17 +357,10 @@
       line-height: 1.2;
     }
 
-    .appel-action p:not(.surtitre) {
-      margin: 0;
-      color: rgba(255,255,255,0.85);
-      font-size: 16px;
-    }
+    .appel-action p:not(.surtitre) { margin: 0; color: rgba(255,255,255,0.85); font-size: 16px; }
 
     /* FORMULAIRE */
-
-    .section-demande {
-      background: var(--fond);
-    }
+    .section-demande { background: var(--fond); }
 
     .formulaire-carte {
       max-width: 650px;
@@ -484,23 +372,12 @@
       box-shadow: var(--ombre);
     }
 
-    .formulaire-carte h2 {
-      margin: 0 0 8px;
-      color: var(--bleu-nuit);
-      font-size: 27px;
-    }
+    .formulaire-carte h2 { margin: 0 0 8px; color: var(--bleu-nuit); font-size: 27px; }
+    .formulaire-intro { margin: 0 0 24px; color: var(--texte-doux); font-size: 16px; }
+    .groupe-champ { margin-bottom: 18px; }
 
-    .formulaire-intro {
-      margin: 0 0 24px;
-      color: var(--texte-doux);
-      font-size: 16px;
-    }
-
-    .groupe-champ {
-      margin-bottom: 18px;
-    }
-
-    .groupe-champ label {
+    .groupe-champ > label,
+    .libelle-notification {
       display: block;
       margin-bottom: 7px;
       color: var(--bleu-nuit);
@@ -508,7 +385,7 @@
       font-weight: 700;
     }
 
-    .groupe-champ input {
+    .groupe-champ input:not([type="radio"]) {
       width: 100%;
       min-height: 50px;
       padding: 12px 14px;
@@ -520,14 +397,39 @@
       font-size: 16px;
     }
 
-    .groupe-champ input:focus {
+    .groupe-champ input:not([type="radio"]):focus {
       border-color: var(--or-doux);
       box-shadow: 0 0 0 3px rgba(217,166,58,0.18);
     }
 
-    .formulaire-carte .bouton {
-      width: 100%;
+    .choix-notification { display: flex; flex-direction: column; gap: 12px; }
+
+    .option-notification {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+      margin: 0;
+      padding: 12px 14px;
+      border: 1px solid var(--bordure);
+      border-radius: 10px;
+      background: var(--fond);
+      cursor: pointer;
     }
+
+    .option-notification input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      min-height: 20px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      accent-color: var(--bleu-nuit);
+      flex: 0 0 20px;
+    }
+
+    .option-notification span { color: var(--bleu-nuit); font-size: 16px; font-weight: 700; }
+    .formulaire-carte .bouton { width: 100%; }
 
     .message-formulaire {
       min-height: 24px;
@@ -536,13 +438,15 @@
       font-size: 16px;
     }
 
-    /* PIED DE PAGE */
-
-    .pied-page {
-      padding: 26px 0;
-      background: var(--bleu-nuit);
-      color: rgba(255,255,255,0.85);
+    #affichage-disponibilites {
+      margin: 0 0 20px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--fond);
     }
+
+    /* PIED DE PAGE */
+    .pied-page { padding: 26px 0; background: var(--bleu-nuit); color: rgba(255,255,255,0.85); }
 
     .pied-page-interieur {
       display: flex;
@@ -551,144 +455,49 @@
       gap: 16px;
     }
 
-    .pied-page .logo {
-      color: var(--blanc);
-    }
-
-    .pied-page .logo-symbole {
-      background: rgba(255,255,255,0.16);
-      color: var(--blanc);
-    }
-
-    .copyright {
-      margin: 0;
-      font-size: 16px;
-    }
+    .pied-page .logo { color: var(--blanc); }
+    .pied-page .logo-symbole { background: rgba(255,255,255,0.16); color: var(--blanc); }
+    .copyright { margin: 0; font-size: 16px; }
 
     /* TABLETTES ET ORDINATEURS */
-
     @media (min-width: 801px) {
-      .conteneur {
-        width: min(1120px, calc(100% - 40px));
-      }
-
-      .barre-navigation {
-        min-height: 76px;
-        gap: 24px;
-      }
-
-      .lien-navigation {
-        display: inline-flex;
-      }
-
-      .hero {
-        padding: 76px 0 82px;
-      }
-
-      .hero-grille {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 48px;
-      }
-
-      .hero-actions {
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-
-      .hero-actions .bouton {
-        width: auto;
-      }
-
-      .illustration {
-        min-height: 330px;
-      }
-
-      .illustration-carte {
-        padding: 28px;
-      }
-
-      .fonctionnalites {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-      }
-
-      .etapes {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 22px;
-      }
-
-      .appel-action-interieur {
-        align-items: center;
-        justify-content: space-between;
-        flex-direction: row;
-        gap: 28px;
-      }
-
-      .appel-action .bouton {
-        flex-shrink: 0;
-        width: auto;
-      }
-
-      .formulaire-carte {
-        padding: 30px;
-      }
-
-      .pied-page-interieur {
-        align-items: center;
-        justify-content: space-between;
-        flex-direction: row;
-      }
+      .conteneur { width: min(1120px, calc(100% - 40px)); }
+      .barre-navigation { min-height: 76px; gap: 24px; }
+      .lien-navigation { display: inline-flex; }
+      .hero { padding: 76px 0 82px; }
+      .hero-grille { grid-template-columns: 1.15fr 0.85fr; gap: 48px; }
+      .hero-actions { flex-direction: row; flex-wrap: wrap; }
+      .hero-actions .bouton { width: auto; }
+      .illustration { min-height: 330px; }
+      .illustration-carte { padding: 28px; }
+      .fonctionnalites { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .etapes { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .appel-action-interieur { align-items: center; justify-content: space-between; flex-direction: row; gap: 28px; }
+      .appel-action .bouton { flex-shrink: 0; width: auto; }
+      .formulaire-carte { padding: 30px; }
+      .pied-page-interieur { align-items: center; justify-content: space-between; flex-direction: row; }
     }
 
     /* PETITS ÉCRANS */
-
     @media (max-width: 380px) {
-      .logo {
-        font-size: 16px;
-        gap: 7px;
-      }
-
-      .logo-symbole {
-        width: 38px;
-        height: 38px;
-        flex-basis: 38px;
-      }
-
-      .barre-navigation > .bouton {
-        padding: 9px 10px;
-        font-size: 16px;
-      }
-
-      h1 {
-        font-size: 32px;
-      }
-
-      .pastille {
-        padding: 8px;
-        font-size: 16px;
-      }
+      .logo { font-size: 16px; gap: 7px; }
+      .logo-symbole { width: 38px; height: 38px; flex-basis: 38px; }
+      .barre-navigation > .bouton { padding: 9px 10px; font-size: 16px; }
+      h1 { font-size: 32px; }
+      .pastille { padding: 8px; font-size: 16px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-      }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 
 <body>
-
   <!-- EN-TÊTE -->
   <header class="entete">
     <div class="conteneur barre-navigation">
-
       <a class="logo" href="#accueil" aria-label="PastorConnect, accueil">
         <span class="logo-symbole" aria-hidden="true">
           <svg viewBox="0 0 40 40">
@@ -704,90 +513,51 @@
       <a class="lien-navigation" href="#accueil">Accueil</a>
       <a class="lien-navigation" href="#fonctionnalites">Découvrir les services</a>
       <a class="lien-navigation" href="connexion.html">Espace pasteur</a>
-      <a class="bouton" href="#demande">
-        Demander un rendez-vous
-      </a>
-
+      <a class="bouton" href="#demande">Demander un rendez-vous</a>
     </div>
   </header>
 
   <main>
-
     <!-- SECTION PRINCIPALE -->
     <section class="hero" id="accueil">
       <div class="conteneur hero-grille">
-
         <div>
           <p class="surtitre">Le lien reste vivant</p>
-
-          <h1>
-            Restez proche de votre pasteur, où que vous soyez.
-          </h1>
-
+          <h1>Restez proche de votre pasteur, où que vous soyez.</h1>
           <p class="hero-description">
             PastorConnect facilite les demandes de rendez-vous et les échanges à distance
             entre les fidèles et leur pasteur. La distance ne doit pas empêcher le dialogue.
           </p>
-
           <div class="hero-actions">
-
             <a class="bouton bouton-principal" href="#demande">
               Demander un rendez-vous
-              <svg class="icone-fleche" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 12h15M13 5l7 7-7 7"/>
-              </svg>
+              <svg class="icone-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
             </a>
-
-            <a class="bouton" href="#fonctionnalites">
-              Découvrir les services
-            </a>
-
+            <a class="bouton" href="#fonctionnalites">Découvrir les services</a>
           </div>
-
-          <p class="note-securite">
-            Une démarche simple : indiquez vos coordonnées pour prendre contact.
-          </p>
+          <p class="note-securite">Une démarche simple : indiquez vos coordonnées et choisissez comment vous souhaitez être notifié.</p>
         </div>
 
         <div class="illustration" aria-label="Illustration symbolisant un échange à distance">
-
           <div class="illustration-carte">
-
             <div class="illustration-icone" aria-hidden="true">
               <svg class="icone-svg" viewBox="0 0 48 48">
                 <path d="M15 8h18a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5Z"/>
-                <path d="M18 14h12M18 20h8M18 29l4 4 9-10"/>
-                <path d="M19 4h10"/>
+                <path d="M18 14h12M18 20h8M18 29l4 4 9-10M19 4h10"/>
               </svg>
             </div>
-
             <h2>Un échange, même à distance</h2>
-
-            <p>
-              Préparez un moment de discussion avec votre pasteur,
-              depuis votre téléphone ou votre ordinateur.
-            </p>
-
+            <p>Préparez un moment de discussion avec votre pasteur, depuis votre téléphone ou votre ordinateur.</p>
           </div>
 
           <div class="pastille pastille-haut">
-            <svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3.5" y="5" width="17" height="16" rx="2.5"/>
-              <path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h3M8 16.5h3"/>
-            </svg>
+            <svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h3M8 16.5h3"/></svg>
             Rendez-vous
           </div>
-
           <div class="pastille pastille-bas">
-            <svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3.5 13v-1a8.5 8.5 0 0 1 17 0v1"/>
-              <rect x="3" y="12" width="4" height="7" rx="2"/>
-              <rect x="17" y="12" width="4" height="7" rx="2"/>
-              <path d="M17 19c-.8 1.5-2.2 2-4.5 2"/>
-            </svg>
+            <svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13v-1a8.5 8.5 0 0 1 17 0v1"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19c-.8 1.5-2.2 2-4.5 2"/></svg>
             Échange à distance
           </div>
-
         </div>
       </div>
     </section>
@@ -795,69 +565,36 @@
     <!-- FONCTIONNALITÉS -->
     <section id="fonctionnalites">
       <div class="conteneur">
-
         <div class="titre-section">
           <p class="surtitre">Ce que propose PastorConnect</p>
           <h2>Garder le contact devient plus simple</h2>
-          <p>
-            Les fonctionnalités essentielles pour organiser un rendez-vous
-            et échanger à distance.
-          </p>
+          <p>Les fonctionnalités essentielles pour organiser un rendez-vous et échanger à distance.</p>
         </div>
 
         <div class="fonctionnalites">
-
           <article class="carte-fonctionnalite">
             <div class="icone-fonctionnalite" aria-hidden="true">
-              <svg class="icone-svg" viewBox="0 0 24 24">
-                <rect x="3" y="5" width="18" height="16" rx="2.5"/>
-                <path d="M7.5 3v4M16.5 3v4M3 9.5h18M8 13h3M8 16.5h3M14.5 13h2"/>
-              </svg>
+              <svg class="icone-svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3 9.5h18M8 13h3M8 16.5h3M14.5 13h2"/></svg>
             </div>
-
             <h3>Planification de rendez-vous</h3>
-
-            <p>
-              Transmettez votre nom et votre numéro WhatsApp pour prendre
-              contact avec le pasteur et convenir d'un créneau.
-            </p>
+            <p>Transmettez votre nom et votre numéro de téléphone, puis choisissez votre moyen de notification : WhatsApp ou SMS.</p>
           </article>
 
           <article class="carte-fonctionnalite">
             <div class="icone-fonctionnalite" aria-hidden="true">
-              <svg class="icone-svg" viewBox="0 0 24 24">
-                <path d="M3.5 13v-1a8.5 8.5 0 0 1 17 0v1"/>
-                <rect x="3" y="12" width="4" height="7" rx="2"/>
-                <rect x="17" y="12" width="4" height="7" rx="2"/>
-                <path d="M17 19c-.8 1.5-2.2 2-4.5 2"/>
-              </svg>
+              <svg class="icone-svg" viewBox="0 0 24 24"><path d="M3.5 13v-1a8.5 8.5 0 0 1 17 0v1"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19c-.8 1.5-2.2 2-4.5 2"/></svg>
             </div>
-
             <h3>Consultation à distance</h3>
-
-            <p>
-              Retrouvez votre pasteur à distance pour un échange audio,
-              avec la possibilité de passer en vidéo.
-            </p>
+            <p>Retrouvez votre pasteur à distance pour un échange audio, avec la possibilité de passer en vidéo.</p>
           </article>
 
           <article class="carte-fonctionnalite">
             <div class="icone-fonctionnalite" aria-hidden="true">
-              <svg class="icone-svg" viewBox="0 0 24 24">
-                <path d="m8.5 12.5 2.2 2.2a2 2 0 0 0 2.8 0l4.7-4.7"/>
-                <path d="m3 9 4-4 4 2-3 3-3 3-2-4ZM21 9l-4-4-4 2 3 3 3 3 2-4Z"/>
-                <path d="m8 15 2 2M6.5 17l1.5 1.5M16 15l-2 2"/>
-              </svg>
+              <svg class="icone-svg" viewBox="0 0 24 24"><path d="m8.5 12.5 2.2 2.2a2 2 0 0 0 2.8 0l4.7-4.7"/><path d="m3 9 4-4 4 2-3 3-3 3-2-4ZM21 9l-4-4-4 2 3 3 3 3 2-4Z"/><path d="m8 15 2 2M6.5 17l1.5 1.5M16 15l-2 2"/></svg>
             </div>
-
             <h3>Accompagnement pastoral</h3>
-
-            <p>
-              Gardez un moyen de communiquer avec votre pasteur,
-              même lorsque vous êtes éloigné de votre communauté.
-            </p>
+            <p>Gardez un moyen de communiquer avec votre pasteur, même lorsque vous êtes éloigné de votre communauté.</p>
           </article>
-
         </div>
       </div>
     </section>
@@ -865,7 +602,6 @@
     <!-- PARCOURS -->
     <section class="parcours">
       <div class="conteneur">
-
         <div class="titre-section">
           <p class="surtitre">Comment ça marche ?</p>
           <h2>Trois étapes pour organiser votre échange</h2>
@@ -873,32 +609,21 @@
         </div>
 
         <div class="etapes">
-
           <article class="etape">
             <div class="numero-etape">1</div>
             <h3>Renseignez vos coordonnées</h3>
-            <p>
-              Indiquez votre nom et votre numéro WhatsApp dans le formulaire.
-            </p>
+            <p>Indiquez votre nom et votre numéro de téléphone dans le formulaire.</p>
           </article>
-
           <article class="etape">
             <div class="numero-etape">2</div>
-            <h3>Contactez le pasteur</h3>
-            <p>
-              Votre demande est préparée dans WhatsApp pour vous permettre
-              de prendre contact.
-            </p>
+            <h3>Choisissez votre notification</h3>
+            <p>Sélectionnez obligatoirement WhatsApp ou SMS pour indiquer comment vous souhaitez être contacté.</p>
           </article>
-
           <article class="etape">
             <div class="numero-etape">3</div>
-            <h3>Convenez d'un créneau</h3>
-            <p>
-              Échangez avec le pasteur pour choisir la date et l'heure du rendez-vous.
-            </p>
+            <h3>Le pasteur traite votre demande</h3>
+            <p>Le pasteur consulte votre demande et peut convenir avec vous d'une date et d'une heure de rendez-vous.</p>
           </article>
-
         </div>
       </div>
     </section>
@@ -906,100 +631,69 @@
     <!-- APPEL À L'ACTION -->
     <section class="appel-action" aria-labelledby="titre-appel-action">
       <div class="conteneur appel-action-interieur">
-
         <div>
           <p class="surtitre">Gardons le lien</p>
-
-          <h2 id="titre-appel-action">
-            Un échange avec votre pasteur est à portée de main.
-          </h2>
-
-          <p>
-            Faites le premier pas : transmettez vos coordonnées
-            pour demander un rendez-vous.
-          </p>
+          <h2 id="titre-appel-action">Un échange avec votre pasteur est à portée de main.</h2>
+          <p>Faites le premier pas : transmettez vos coordonnées et choisissez votre moyen de notification.</p>
         </div>
-
         <a class="bouton" href="#demande">
           Commencer ma demande
-          <svg class="icone-fleche" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 12h15M13 5l7 7-7 7"/>
-          </svg>
+          <svg class="icone-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
         </a>
-
       </div>
     </section>
 
     <!-- FORMULAIRE -->
     <section class="section-demande" id="demande">
       <div class="conteneur">
-
         <div class="formulaire-carte">
-
           <h2>Demander un rendez-vous</h2>
+          <p class="formulaire-intro">Remplissez les informations ci-dessous et choisissez obligatoirement votre moyen de notification.</p>
 
-          <p class="formulaire-intro">
-            Remplissez ces deux informations pour préparer
-            votre message au pasteur.
-          </p>
-
-          <!-- Affichage des créneaux communiqués par le pasteur -->
           <div id="affichage-disponibilites" class="message-formulaire" role="status" aria-live="polite">
             Chargement des disponibilités...
           </div>
 
           <form id="formulaire-rendez-vous">
-
             <div class="groupe-champ">
               <label for="nom">Votre nom</label>
-              <input
-                id="nom"
-                name="nom"
-                type="text"
-                autocomplete="name"
-                placeholder="Ex. : Jean Kossi"
-                required
-              >
+              <input id="nom" name="nom" type="text" autocomplete="name" placeholder="Ex. : Jean Kossi" required>
             </div>
 
             <div class="groupe-champ">
-              <label for="whatsapp">Votre numéro WhatsApp</label>
-              <input
-                id="whatsapp"
-                name="whatsapp"
-                type="tel"
-                inputmode="tel"
-                autocomplete="tel"
-                placeholder="Ex. : +229 01 00 00 00 00"
-                required
-              >
+              <label for="whatsapp">Votre numéro de téléphone</label>
+              <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex. : +229 01 00 00 00 00" required>
+            </div>
+
+            <div class="groupe-champ">
+              <span class="libelle-notification">Votre moyen de notification</span>
+              <div class="choix-notification">
+                <label class="option-notification">
+                  <input type="radio" name="moyen_notification" value="whatsapp" required>
+                  <span>WhatsApp</span>
+                </label>
+                <label class="option-notification">
+                  <input type="radio" name="moyen_notification" value="sms" required>
+                  <span>SMS</span>
+                </label>
+              </div>
             </div>
 
             <button class="bouton" type="submit">
-              Continuer sur WhatsApp
-              <svg class="icone-fleche" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 12h15M13 5l7 7-7 7"/>
-              </svg>
+              Envoyer ma demande
+              <svg class="icone-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
             </button>
 
-            <p
-              class="message-formulaire"
-              id="message-formulaire"
-              role="status"
-              aria-live="polite"
-            ></p>
-
+            <p class="message-formulaire" id="message-formulaire" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- PIED DE PAGE -->
   <footer class="pied-page">
     <div class="conteneur pied-page-interieur">
-
       <a class="logo" href="#accueil">
         <span class="logo-symbole" aria-hidden="true">
           <svg viewBox="0 0 40 40">
@@ -1011,122 +705,118 @@
         </span>
         <span>PastorConnect</span>
       </a>
-
-      <p class="copyright">
-        © <span id="annee"></span> PastorConnect. Tous droits réservés.
-      </p>
-
+      <p class="copyright">© <span id="annee"></span> PastorConnect. Tous droits réservés.</p>
     </div>
   </footer>
 
-  <!-- Bibliothèque Supabase JS (CDN) -->
-  
-
   <!-- JAVASCRIPT -->
   <script>
-    // =====================================================
-    // CONFIGURATION SUPABASE : renseigner l'URL du projet
-    // et la clé publique (publishable / anon), jamais une clé secrète.
-    // =====================================================
-    
-
-    // Numéro WhatsApp du pasteur au format international, sans + ni espaces.
-    const numeroWhatsAppPasteur = "22996224713";
-
+    const URL_API = "https://pastorconnect-aeql.onrender.com";
     const formulaire = document.getElementById("formulaire-rendez-vous");
     const messageFormulaire = document.getElementById("message-formulaire");
     const affichageDisponibilites = document.getElementById("affichage-disponibilites");
+    const boutonEnvoyer = formulaire.querySelector('button[type="submit"]');
 
     document.getElementById("annee").textContent = new Date().getFullYear();
 
-    // Présente les disponibilités enregistrées par le pasteur.
+    // Affiche les créneaux disponibles communiqués par le pasteur.
     async function chargerDisponibilites() {
       affichageDisponibilites.textContent = "Chargement des disponibilités...";
+
       try {
-        const reponse = await fetch(
-  "https://pastorconnect-aeql.onrender.com/api/disponibilites"
-);
+        const reponse = await fetch(`${URL_API}/api/disponibilites`);
+        if (!reponse.ok) {
+          throw new Error("Erreur lors du chargement des disponibilités.");
+        }
 
-if (!reponse.ok) {
-  throw new Error("Erreur lors du chargement des disponibilités.");
-}
-
-const data = await reponse.json();;
-        if (!data || data.length === 0) {
-          affichageDisponibilites.textContent = "Aucun créneau disponible n'est actuellement affiché. Contactez le pasteur via WhatsApp pour convenir d'un rendez-vous.";
+        const data = await reponse.json();
+        if (!Array.isArray(data) || data.length === 0) {
+          affichageDisponibilites.textContent =
+            "Aucun créneau disponible n'est actuellement affiché. Vous pouvez tout de même envoyer une demande au pasteur.";
           return;
         }
 
         const formatDate = (valeur) => new Date(valeur).toLocaleString("fr-FR", {
-          dateStyle: "medium", timeStyle: "short"
+          dateStyle: "medium",
+          timeStyle: "short"
         });
-        affichageDisponibilites.textContent = "Créneaux disponibles communiqués par le pasteur : " +
-          data.map(c => formatDate(c.debut) + " – " + formatDate(c.fin)).join(" ; ");
+
+        affichageDisponibilites.textContent =
+          "Créneaux disponibles communiqués par le pasteur : " +
+          data.map((creneau) =>
+            `${formatDate(creneau.debut)} – ${formatDate(creneau.fin)}`
+          ).join(" ; ");
       } catch (error) {
         console.error("Erreur de chargement des disponibilités :", error);
-        affichageDisponibilites.textContent = "Impossible de charger les disponibilités. Vérifiez la connexion puis rechargez la page.";
+        affichageDisponibilites.textContent =
+          "Impossible de charger les disponibilités. Vérifiez votre connexion puis rechargez la page.";
       }
     }
 
     chargerDisponibilites();
 
-    formulaire.addEventListener("submit", async function (evenement) {
+    formulaire.addEventListener("submit", async (evenement) => {
       evenement.preventDefault();
+
       const nom = document.getElementById("nom").value.trim();
+      // Le nom historique de la colonne/API est conservé pour compatibilité.
       const whatsapp = document.getElementById("whatsapp").value.trim();
+      const choixNotification = formulaire.querySelector(
+        'input[name="moyen_notification"]:checked'
+      );
 
-      if (!nom || !whatsapp) {
-        messageFormulaire.textContent = "Veuillez renseigner votre nom et votre numéro WhatsApp.";
+      if (!nom || !whatsapp || !choixNotification) {
+        messageFormulaire.textContent =
+          "Veuillez renseigner votre nom, votre numéro de téléphone et choisir WhatsApp ou SMS.";
         return;
       }
-      if (!numeroWhatsAppPasteur) {
-        messageFormulaire.textContent = "Le numéro WhatsApp du pasteur doit d'abord être configuré.";
+
+      const moyenNotification = choixNotification.value;
+      if (!['whatsapp', 'sms'].includes(moyenNotification)) {
+        messageFormulaire.textContent = "Veuillez choisir un moyen de notification valide.";
         return;
       }
 
-      const boutonEnvoyer = formulaire.querySelector('button[type="submit"]');
       boutonEnvoyer.disabled = true;
       boutonEnvoyer.textContent = "Enregistrement en cours...";
-            messageFormulaire.textContent = "Enregistrement de votre demande...";
+      messageFormulaire.textContent = "Enregistrement de votre demande...";
 
       try {
-        // Enregistre la demande auprès du backend Render.
-const reponse = await fetch(
-  "https://pastorconnect-aeql.onrender.com/api/rendezvous",
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      nom_fidele: nom,
-      whatsapp: whatsapp
-    })
-  }
-);
+        const reponse = await fetch(`${URL_API}/api/rendezvous`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nom_fidele: nom,
+            whatsapp: whatsapp,
+            moyen_notification: moyenNotification
+          })
+        });
 
-if (!reponse.ok) {
-  const resultat = await reponse.json();
-  throw new Error(resultat.message || "Erreur lors de l'enregistrement.");
-}
+        let resultat = {};
+        try {
+          resultat = await reponse.json();
+        } catch (_) {
+          resultat = {};
+        }
 
-        const texte = "Bonjour Pasteur, je souhaite demander un rendez-vous. Je m'appelle : "
-          + nom + " et mon numéro WhatsApp est : " + whatsapp;
-        const lienWhatsApp = "https://wa.me/" + numeroWhatsAppPasteur
-          + "?text=" + encodeURIComponent(texte);
+        if (!reponse.ok) {
+          throw new Error(resultat.message || "Erreur lors de l'enregistrement de la demande.");
+        }
 
-        messageFormulaire.textContent = "Votre demande a été enregistrée. WhatsApp va s'ouvrir pour contacter le pasteur.";
-        window.location.href = lienWhatsApp;
+        const canal = moyenNotification === "whatsapp" ? "WhatsApp" : "SMS";
+        messageFormulaire.textContent =
+          `Votre demande a bien été enregistrée. Moyen de notification choisi : ${canal}.`;
         formulaire.reset();
       } catch (error) {
         console.error("Erreur d'enregistrement :", error);
-        messageFormulaire.textContent = "Votre demande n'a pas pu être enregistrée. Vérifiez la connexion et les paramètres Supabase, puis réessayez.";
+        messageFormulaire.textContent =
+          error.message || "Votre demande n'a pas pu être enregistrée. Vérifiez votre connexion puis réessayez.";
       } finally {
         boutonEnvoyer.disabled = false;
-        boutonEnvoyer.innerHTML = 'Continuer sur WhatsApp <svg class="icone-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
+        boutonEnvoyer.innerHTML =
+          'Envoyer ma demande <svg class="icone-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
       }
     });
   </script>
-
 </body>
 </html>

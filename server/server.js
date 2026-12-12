@@ -50,7 +50,11 @@ async function protegerEspacePasteur(req, res, next) {
 app.use(express.json());
 
 app.use(cors({
-  origin: "https://pastorconnect-eight.vercel.app"
+  origin: [
+    "https://pastorconnect-eight.vercel.app",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500"
+  ]
 }));
 
 // Vérification du serveur
@@ -352,16 +356,22 @@ app.put(
 // Enregistrer une demande de rendez-vous
 app.post("/api/rendezvous", async (req, res) => {
   try {
-    const { nom_fidele, whatsapp } = req.body || {};
+    const {
+      nom_fidele,
+      whatsapp,
+      moyen_notification
+    } = req.body || {};
 
     if (
       typeof nom_fidele !== "string" ||
       typeof whatsapp !== "string" ||
+      typeof moyen_notification !== "string" ||
       !nom_fidele.trim() ||
-      !whatsapp.trim()
+      !whatsapp.trim() ||
+      !["whatsapp", "sms"].includes(moyen_notification)
     ) {
       return res.status(400).json({
-        message: "Le nom et le numéro WhatsApp sont obligatoires."
+        message: "Le nom, le numéro de téléphone et le moyen de notification sont obligatoires ou invalides."
       });
     }
 
@@ -369,11 +379,15 @@ app.post("/api/rendezvous", async (req, res) => {
       .from("rendezvous")
       .insert({
         nom_fidele: nom_fidele.trim(),
-        whatsapp: whatsapp.trim()
+        whatsapp: whatsapp.trim(),
+        moyen_notification: moyen_notification
       });
 
     if (error) {
-      console.error("Erreur Supabase lors de l'enregistrement :", error.message);
+      console.error(
+        "Erreur Supabase lors de l'enregistrement :",
+        error.message
+      );
 
       return res.status(500).json({
         message: "Impossible d'enregistrer la demande."
@@ -385,7 +399,10 @@ app.post("/api/rendezvous", async (req, res) => {
     });
 
   } catch (error) {
-    console.error("Erreur serveur lors de l'enregistrement :", error.message);
+    console.error(
+      "Erreur serveur lors de l'enregistrement :",
+      error.message
+    );
 
     return res.status(500).json({
       message: "Une erreur interne est survenue."
