@@ -639,6 +639,17 @@ async function chargerDemandes() {
       whatsapp.textContent =
         "WhatsApp : " + (demande.whatsapp || "Non renseigné");
 
+      const moyenNotification = document.createElement("p");
+      const moyen = String(demande.moyen_notification || "").toLowerCase();
+
+      moyenNotification.textContent =
+        "Moyen de notification : " +
+        (moyen === "sms"
+          ? "SMS"
+          : moyen === "whatsapp"
+            ? "WhatsApp"
+            : "Non renseigné");
+
       const dateDemande = document.createElement("p");
 
       dateDemande.textContent =
@@ -652,6 +663,7 @@ async function chargerDemandes() {
       carte.append(
         titre,
         whatsapp,
+        moyenNotification,
         dateDemande,
         statut
       );
